@@ -1,0 +1,39 @@
+# Phase 2 extraction parameters. All thresholds are [INFERRED] from the force
+# distribution of the 3 usable sessions (see reports/02_extraction.md) and are
+# meant to be tuned. The library reads this file; nothing is hard-coded.
+
+resample:
+  rate_hz: 500.0          # force-stream native rate (~500 Hz); everything resampled to this grid
+
+contact:
+  # Tool gravity contributes a (near-)constant |F| magnitude in free space.
+  # We estimate it per session as a low percentile of |F|, then gate contact as
+  # force-above-gravity AND grinding-vibration present, with hysteresis.
+  gravity_percentile: 5         # |F| percentile taken as the free-space (gravity+bias) level
+  force_margin_n: 8.0           # contact requires |F| > Fg + margin
+  vib_band_hz: [20, 200]        # grinding-texture band (see justification below)
+  vib_factor: 1.0               # contact requires band-RMS > vib_factor * session-median band-RMS
+  hysteresis: 0.6               # release threshold = enter_threshold * this
+  min_contact_s: 0.10           # drop contact segments shorter than this
+  min_gap_s: 0.10               # merge contact segments separated by less than this
+
+# Vibration band justification (reports/02_extraction.md restates this):
+#   lower 20 Hz  -> excludes feed/servo motion (~few Hz), arm rigid-body dynamics,
+#                   and the slow gravity/orientation drift.
+#   upper 200 Hz -> below the 250 Hz Nyquist (500 Hz sampling) with margin.
+#   Hand-fed grinding contact texture / chatter sits in tens-to-low-hundreds Hz.
+
+features:
+  patch_window_s: 0.20          # force window per patch sample for HF stats
+  hf_highpass_hz: 5.0           # >5 Hz residual for high-frequency force variance
+  # roughness = band-limited vibration power, normalized by feed speed and mean
+  # normal force (see features.py).
+  min_feed_mm_s: 1.0            # below this feed speed, normalization is unstable -> flag
+  min_normal_force_n: 5.0       # below this normal force, contact is marginal -> flag
+
+surface:
+  # canonical surface built from pass-1-available data. With no registered depth,
+  # the PRIMARY surface is the TCP-contact-swept point set in the robot base frame.
+  voxel_m: 0.005                # downsample contact points to 5 mm
+  patch_m: 0.010                # surface patch size for UV binning (10 mm)
+  frame: ur20_base              # robot base (UR convention); see fk.py

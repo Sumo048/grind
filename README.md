@@ -29,3 +29,21 @@ uv pip install --python .venv/bin/python -e .
 .venv/bin/python scripts/01_audit_bags.py     # resumable; skips audited sessions
 .venv/bin/python scripts/01_write_report.py   # renders reports/01_bag_audit.md
 ```
+
+## Phase 2 — extraction + surface mapping
+
+```bash
+.venv/bin/python scripts/02_build_dataset.py  # resumable; builds surface_dataset.zarr
+.venv/bin/python scripts/02_stereo_probe.py   # stereo-IR feasibility probe (option c)
+```
+
+Outputs `data/processed/surface_dataset.zarr` (schema: reports/02_schema.md).
+Per (pass, surface-patch): force-roughness label, pose, timestamps, and sparse
+unregistered vision crops. Robot/TCP params in `configs/robot.yaml` (grinder
+TCP offset is a measured-value PLACEHOLDER), thresholds in `configs/extract.yaml`.
+
+## Phase 3 — go / no-go monotonicity check
+
+```bash
+.venv/bin/python scripts/03_go_no_go.py       # renders reports/03_go_no_go.md
+```

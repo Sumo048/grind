@@ -1,17 +1,51 @@
 # UR20 + grinder end-effector parameters.
-#
-# !!! FLAG: grinder TCP offset from the UR20 flange was NOT provided. !!!
-# The values below are PLACEHOLDERS (identity). Phase 2 FK produces FLANGE poses
-# until a measured offset is entered here. All downstream surface projections
-# inherit this error. Cross-check available: /ur20/ee_pose and
-# /ur20/robot_tcp_pose are recorded in the bags; if those already include the
-# TCP offset, Phase 2 will calibrate this block against them and report it.
-tcp_offset:
-  provided: false                  # flip to true once real values are entered
-  xyz_m: [0.0, 0.0, 0.0]           # PLACEHOLDER
-  rpy_rad: [0.0, 0.0, 0.0]         # PLACEHOLDER
 
-# Object fixturing between passes: UNKNOWN (rigid not confirmed).
-# Phase 2 must VERIFY cross-session registration rather than assume identity.
+# ---------------------------------------------------------------------------
+# FK validation (Phase 2, session 155816, n=357 matched samples):
+#   /ur20/ee_pose == Rz(pi) @ FK_flange(q)   to translation std 0.27 mm,
+#   rotation residual max 0.001 rad. So our UR20 DH FK is correct AND
+#   /ur20/ee_pose is the FLANGE (tool0) pose -- it does NOT include any tool.
+# DH source cited in src/grind/fk.py.
+# ---------------------------------------------------------------------------
+
+# Grinder TCP offset from the UR20 flange (tool0).
+# STILL MISSING as measured values. What we know from tf:
+#   - tool0 -> ur20_tc_connector (tool changer): z = +0.0406 m
+#   - grinder -> grinder_tooltip: [0, 0.1123, -0.1279] m   (but the grinder
+#     body's mount to the tool changer is NOT published, so the full
+#     flange->tooltip transform cannot be read from the bags)
+# The grinder is parented to its storage tray in /tf (pickup bookkeeping not
+# updated), so tf does not give flange->grinder_tooltip directly.
+#
+# IMPACT: absolute tooltip position carries this unknown constant offset.
+# Because the object is rigidly fixtured, the offset is the SAME across all
+# passes, so it CANCELS in cross-pass patch comparison (Phase 3 monotonicity
+# is unaffected). Only absolute surface coordinates are biased.
+#
+# TO MEASURE (give me any one):
+#   (a) CAD: flange-face-to-disc-contact-point vector in the flange frame
+#       (x,y,z metres) + tool frame orientation (rpy/quat/UR-rotvec).
+#   (b) UR pendant 4-point TCP calibration -> read X/Y/Z/Rx/Ry/Rz off the
+#       TCP screen (mm + rad) and paste below.
+tcp_offset:
+  provided: false                  # flip true once measured values entered
+  # default applied by the pipeline until measured: tool-changer connector only.
+  # [INFERRED] lower bound -- real grinder extends ~0.13-0.17 m further.
+  xyz_m: [0.0, 0.0, 0.0406]
+  rpy_rad: [0.0, 0.0, 0.0]
+  # candidate full estimate if grinder frame ~ tc_connector [INFERRED, unverified]:
+  #   xyz_m: [0.0, 0.1123, -0.0873]   # 0.0406 + (-0.1279) on z, 0.1123 on y
+  note: "absolute only; cross-pass structure invariant to this offset"
+
+# Object fixturing between passes.
 fixturing:
-  assumed_rigid: null              # null = unverified; set true/false after Phase 2 check
+  assumed_rigid: true              # [INFERRED] flat plate, bolted clamps on weld table (color frames)
+  verify_in_phase2: true           # confirm via cross-pass TCP-contact bbox overlap
+
+# External sensors NOT registered to the robot in these bags:
+#   cam_watch_link  -> no parent in /tf or tf_static, no world->cam_watch
+#   thermal_link    -> no parent published
+# Consequence: color / infra / depth / thermal cannot be transformed into the
+# robot or object frame from bag data alone. Stored as raw time-keyed
+# observations; 3D projection requires an extrinsic calibration we do not have.
+unregistered_sensors: [cam_watch_link, thermal_link]
