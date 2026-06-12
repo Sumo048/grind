@@ -1,0 +1,35 @@
+# Topic map for the grinding dataset, discovered in Phase 1 from bag metadata.
+# See reports/01_bag_audit.md for identification reasoning.
+
+joint_states: /ur20/joint_states                                # sensor_msgs/JointState, ~370 Hz
+
+# Force/torque: three wrench streams exist. 'wrench' is the raw F/T broadcaster
+# stream; 'wrench_filtered' is a low-pass version (unsuitable for high-frequency
+# roughness features); '/ur20/wrench' counts track the broadcaster exactly and
+# is [INFERRED] a republication. Roughness features use the RAW stream.
+force_raw: /ur20/force_torque_sensor_broadcaster/wrench         # geometry_msgs/WrenchStamped, ~370 Hz
+force_filtered: /ur20/force_torque_sensor_broadcaster/wrench_filtered
+
+# Recorded TCP poses (cross-check for our own FK):
+ee_pose: /ur20/ee_pose                                          # geometry_msgs/PoseStamped, ~150 Hz
+robot_tcp_pose: /ur20/robot_tcp_pose                            # std_msgs/Float32MultiArray, layout TBD
+ee_twist: /ur20/ee_twist                                        # feed-speed source
+ee_accel: /ur20/ee_accel
+
+thermal: /thermal/image_raw                                     # sensor_msgs/Image, ~3-4 Hz
+
+# RealSense (cam_watch). NOTE: depth topics recorded 0 messages in EVERY session.
+color: /cam_watch/color/image_raw                               # sparse, <1 Hz
+depth: /cam_watch/depth/image_rect_raw                          # EMPTY in all sessions
+infra1: /cam_watch/infra1/image_rect_raw                        # sparse
+infra2: /cam_watch/infra2/image_rect_raw                        # sparse
+pointcloud: /cam_watch/transform_igev_points                    # PointCloud2; 4 msgs in entire dataset
+
+tf: /tf
+tf_static: /tf_static
+
+# auxiliary
+audio: /audio/raw                                               # foxglove_msgs/RawAudio
+position_error: /robot/position_error                           # absent in first session
+rotation_error: /robot/rotation_error
+skill_status: /robot/skill_status

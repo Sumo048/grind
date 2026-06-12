@@ -1,0 +1,12 @@
+# raw bags live inside the repo dir but are NOT tracked
+rosbags/
+
+data/processed/
+logs/
+.venv/
+__pycache__/
+*.pyc
+*.egg-info/
+.ipynb_checkpoints/
+.claude/
+.vscode/

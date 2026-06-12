@@ -1,0 +1,17 @@
+# UR20 + grinder end-effector parameters.
+#
+# !!! FLAG: grinder TCP offset from the UR20 flange was NOT provided. !!!
+# The values below are PLACEHOLDERS (identity). Phase 2 FK produces FLANGE poses
+# until a measured offset is entered here. All downstream surface projections
+# inherit this error. Cross-check available: /ur20/ee_pose and
+# /ur20/robot_tcp_pose are recorded in the bags; if those already include the
+# TCP offset, Phase 2 will calibrate this block against them and report it.
+tcp_offset:
+  provided: false                  # flip to true once real values are entered
+  xyz_m: [0.0, 0.0, 0.0]           # PLACEHOLDER
+  rpy_rad: [0.0, 0.0, 0.0]         # PLACEHOLDER
+
+# Object fixturing between passes: UNKNOWN (rigid not confirmed).
+# Phase 2 must VERIFY cross-session registration rather than assume identity.
+fixturing:
+  assumed_rigid: null              # null = unverified; set true/false after Phase 2 check

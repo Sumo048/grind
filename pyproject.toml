@@ -1,0 +1,26 @@
+[project]
+name = "grind"
+version = "0.1.0"
+description = "Shared data infrastructure for UR20 robot grinding: bag audit, extraction, surface mapping, go/no-go analysis."
+requires-python = ">=3.11"
+dependencies = [
+    # bag reading -- no ROS install; mcap stores its own schemas, decoded via ros2-support
+    "mcap==1.3.0",
+    "mcap-ros2-support==0.5.5",
+    "rosbags==0.10.10",
+    "numpy==2.2.6",  # opencv-python-headless 4.12 requires numpy<2.3
+    "scipy==1.16.3",
+    "pyyaml==6.0.3",
+    # phase 2 outputs
+    "zarr==3.1.4",
+    "opencv-python-headless==4.12.0.88",
+    # plots in reports
+    "matplotlib==3.10.7",
+]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
