@@ -152,6 +152,44 @@ def read_images(session_dir: Path, topic: str) -> ImageStream | None:
     return ImageStream(np.array(log_t), np.array(stamp_t), np.stack(frames), encoding, frame_id)
 
 
+@dataclasses.dataclass
+class AccelStream:
+    log_t: np.ndarray
+    stamp_t: np.ndarray
+    linear: np.ndarray     # (n, 3) m/s^2, frame ur20_mount_point
+
+
+def read_accel(session_dir: Path, topic: str = "/ur20/ee_accel") -> AccelStream:
+    log_t, stamp_t, lin = [], [], []
+    for _, t, m in iter_topic(session_dir, [topic]):
+        log_t.append(t)
+        stamp_t.append(_stamp_ns(m))
+        a = m.accel.linear
+        lin.append((a.x, a.y, a.z))
+    return AccelStream(np.array(log_t), np.array(stamp_t), np.array(lin))
+
+
+@dataclasses.dataclass
+class AudioStream:
+    chunk_log_t: np.ndarray    # (k,) ns, one per chunk
+    samples: np.ndarray        # (k, frames_per_chunk, channels) int16
+    sample_rate: int
+    n_channels: int
+
+
+def read_audio(session_dir: Path, topic: str = "/audio/raw") -> AudioStream | None:
+    log_t, chunks = [], []
+    sr = nch = None
+    for _, t, m in iter_topic(session_dir, [topic]):
+        sr, nch = int(m.sample_rate), int(m.number_of_channels)
+        d = np.frombuffer(bytes(m.data), dtype=np.int16).reshape(-1, nch)
+        log_t.append(t)
+        chunks.append(d)
+    if not chunks:
+        return None
+    return AudioStream(np.array(log_t), np.stack(chunks), sr, nch)
+
+
 def read_camera_info(session_dir: Path, topic: str) -> dict | None:
     for _, t, m in iter_topic(session_dir, [topic]):
         return {
