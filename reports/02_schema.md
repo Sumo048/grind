@@ -1,6 +1,6 @@
 # Phase 2 — `surface_dataset.zarr` schema
 
-Built by `scripts/02_build_dataset.py` from the 3 usable sessions. Resumable
+Built by `scripts/02_build_dataset.py` from the **12 usable sessions**. Resumable
 (skips already-built passes). Store layout (zarr v3 group tree):
 
 ```
@@ -9,13 +9,15 @@ surface_dataset.zarr
 ├── canonical/                 # canonical surface, fit from pass_00 contact points
 │   └── (attrs) built_from, origin[3], u_axis[3], v_axis[3], normal[3],
 │               patch_m, uv_min[2]
-├── pass_00/  (session 155816)
-├── pass_01/  (session 155855)
-└── pass_02/  (session 160103)
+├── pass_00/  (session 154259 — first/roughest)
+├── pass_01/  (session 154537)
+│   ...
+└── pass_11/  (session 160103 — last/smoothest)
 ```
 
-Pass index is start-time order of the **usable** sessions only; these are
-recording #10/#11/#13 of the 13-session run (see reports/01_bag_audit.md).
+Pass index is start-time order of the **usable** sessions (12 of 13; 150232 is a
+1.7 s aborted recording, dropped). pass_00 = first/roughest grind, pass_11 =
+last/smoothest. See reports/01_bag_audit.md.
 
 ## Per-pass group
 

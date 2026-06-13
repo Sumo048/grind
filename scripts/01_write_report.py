@@ -39,19 +39,16 @@ PREAMBLE = """\
 **Dataset**: 13 grinding sessions recorded 2026-06-05 (UTC evening), rosbag2/mcap,
 ROS 2 Jazzy. One human-driven grinding pass per session over the same object.
 
-**Availability**: the Google Drive folder the bags were pulled from contains
-metadata.yaml for all 13 sessions but mcap payloads for only **3**
-(155816, 155855, 160103) — the source-side upload died partway. Per the user's
-decision (2026-06-12), **Phase 2/3 proceed on these 3 sessions**. The audit
-below covers all 13: metadata-only sessions are verdicted `unusable (mcap never
-uploaded)` and flip to auditable the moment their mcap lands (rerun
-`scripts/01_audit_bags.py`; it is resumable).
+**Availability** (updated 2026-06-13): the Google Drive upload, initially
+partial (3 mcaps), has since completed. **All 13 mcaps are now present.** Twelve
+are usable; one (150232, 1.7 s) is an aborted recording. Phase 2/3 now run on the
+**full 12-pass smoothing progression** — the decisive monotonicity test that the
+earlier 3-pass run (passes #9/#10/#12 only, late/near-smooth) could not power.
+The audit below covers all 13; the audit script is resumable.
 
-**Pass-index warning** [INFERRED]: by start-time ordering the 3 usable sessions
-are passes #10, #11 and #13 of 13 (the #12 mcap, 160002, is missing). They sit
-at the *end* of the smoothing progression where the roughness signal is
-smallest. Phase 3's monotonicity check is therefore weakened: 3 points, late,
-narrow roughness range. Verdicts will state this.
+**Pass index** = start-time order: pass 0 (154259) is the first/roughest grind,
+pass 11 (160103) the last/smoothest. See reports/03 for the go/no-go on the full
+progression.
 
 ## Topic identification (evidence from decoded messages, session 155816)
 
@@ -66,8 +63,8 @@ narrow roughness range. Verdicts will state this.
 - **Depth/cloud**: intended source `/cam_watch/depth/image_rect_raw` recorded
   **0 messages in every session** (so the known single-bag issue is actually
   dataset-wide). `/cam_watch/transform_igev_points` (PointCloud2, [INFERRED]
-  IGEV-stereo-derived) has 4 messages in the *entire* dataset, none in the 3
-  usable sessions. **No usable depth stream exists.** Geometric surface
+  IGEV-stereo-derived) has 4 messages in the *entire* dataset, none in any
+  usable session. **No usable depth stream exists.** Geometric surface
   reconstruction must come from the sparse stereo IR pairs
   (`infra1`/`infra2` `mono8` 1280x720, rectified, ~0.1–1 Hz) or be dropped.
 - **Kinematics**: `/ur20/joint_states` (~440–490 Hz) carries the 6 UR20 joints
@@ -95,30 +92,32 @@ narrow roughness range. Verdicts will state this.
    — snapshots, not streams ([INFERRED] bandwidth-throttled recording).
 4. **High-rate robot streams are clean**: ~440–490 Hz, max gaps ≤ 82 ms,
    no dropouts > 0.25 s in any usable session.
-5. metadata.yaml message counts match mcap contents exactly for all 3 complete
-   sessions → no truncation in what was uploaded.
+5. metadata.yaml message counts match mcap contents exactly for every complete
+   session → no truncation in what was uploaded.
 
 ## Verdict rules
 
 - `unusable`: no/unreadable mcap, observed duration < 10 s, or a core topic
   (`joint_states`, raw `wrench`) empty.
 - `degraded`: an expected topic is empty or a robot stream has a gap > 0.25 s.
-  (All 3 complete sessions are `degraded` solely because depth/cloud are
+  (The 12 usable sessions are `degraded` solely because depth/cloud are
   empty; their force/kinematics layers are clean.)
 - `usable`: everything else.
 """
 
 GATE = """\
-## STOP GATE 1 — needs human confirmation
+## STOP GATE 1 — resolved
 
-1. Proceed with sessions 155816 (37 s), 155855 (65 s), 160103 (32 s) as passes
-   #10/#11/#13? (Confirmed by user 2026-06-12: yes.)
-2. Force-roughness label from RAW `/ur20/force_torque_sensor_broadcaster/wrench` — agreed?
-3. No depth stream exists: accept sparse stereo-IR (infra1/infra2 snapshots)
-   as the only geometric source for the canonical surface, with the option to
-   fall back to a force/TCP-contact-derived surface if stereo proves too thin?
-4. Grinder TCP offset still unknown — provide measured xyz+rotation for
-   configs/robot.yaml, or approve calibration against recorded `/ur20/ee_pose`?
+1. ✅ All 13 mcaps now downloaded; 12 usable (150232 aborted). Phase 2/3 run on
+   the full 12-pass progression.
+2. ✅ Force-roughness label from RAW `/ur20/force_torque_sensor_broadcaster/wrench`
+   (user-confirmed). NB: the full-data go/no-go (reports/03) finds this label
+   does **not** track smoothing — see that report and 03b.
+3. ✅ Both geometric sources attempted (stereo-IR + TCP-contact surface); stereo
+   unusable (depth empty, unregistered, spark-saturated — reports/03).
+4. ⏳ Grinder TCP offset still unmeasured; pipeline calibrates against
+   `/ur20/ee_pose` (= flange) and flags the residual tool offset in
+   configs/robot.yaml. Cross-pass results are invariant to it.
 """
 
 

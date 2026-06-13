@@ -41,9 +41,23 @@ from grind import io_mcap as io  # noqa: E402
 from grind.surface import (aggregate_patches, fit_canonical,  # noqa: E402
                            quadric_residual)
 
-USABLE_DEFAULT = ["grinding_20260605_155816",
-                  "grinding_20260605_155855",
-                  "grinding_20260605_160103"]
+def discover_usable(audit_dir: Path = REPO / "data/processed/audit") -> list[str]:
+    """All sessions verdicted other than 'unusable', ordered by start time.
+
+    Start-time order == grinding pass index (rough pass #1 -> smooth pass #N).
+    Falls back to the original 3 late passes if no audit JSONs are present.
+    """
+    import json
+    recs = []
+    for f in sorted(audit_dir.glob("grinding_*.json")):
+        r = json.loads(f.read_text())
+        if r.get("verdict") != "unusable" and r.get("mcap_files"):
+            recs.append((r.get("observed_start_ns", 0), r["session"]))
+    return [s for _, s in sorted(recs)] or [
+        "grinding_20260605_155816", "grinding_20260605_155855", "grinding_20260605_160103"]
+
+
+USABLE_DEFAULT = discover_usable()
 
 VISION_TOPICS = {
     "color": "/cam_watch/color/image_raw",

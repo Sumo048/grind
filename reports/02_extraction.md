@@ -1,8 +1,13 @@
 # Phase 2 — Extraction + Surface Mapping
 
-Inputs: the 3 usable sessions (155816, 155855, 160103). Outputs:
-`data/processed/surface_dataset.zarr` (schema in reports/02_schema.md),
-`data/processed/02_build_summary.json`, `data/processed/02_stereo_probe.json`.
+Inputs: the **12 usable sessions** (full smoothing progression, pass 0 =
+roughest → pass 11 = smoothest; auto-discovered from the audit in start-time
+order). Outputs: `data/processed/surface_dataset.zarr` (schema in
+reports/02_schema.md), `data/processed/02_build_summary.json`,
+`data/processed/02_stereo_probe.json`.
+
+> Updated 2026-06-13: re-run on all 12 passes after the full upload landed
+> (was 3 late passes). FK validation below is unchanged (per-session geometry).
 
 ## 1. Forward kinematics — VALIDATED
 
@@ -32,17 +37,18 @@ absolute bias, enter a measured offset and re-run `02_build_dataset.py`.
 ## 3. Contact detection — documented heuristic [INFERRED]
 
 The grinder spindle vibrates continuously and the F/T reading carries tool
-gravity, so neither \|F\| alone nor vibration alone isolates contact. Note that
-tool **gravity magnitude is ~constant** (only its direction rotates) — confirmed
-by the per-session free-space level being stable at **18–19 N** across all three
-sessions. We gate on BOTH:
+gravity, so neither \|F\| alone nor vibration alone isolates contact. The
+per-session free-space gravity level (5th-percentile \|F\|) ranges **14–22 N**
+across the 12 passes — not identical across passes (grinder orientation/approach
+differ), so it is estimated per session rather than assumed constant. We gate on
+BOTH:
 
 - **force-above-gravity**: \|F\| > F_g + 8 N, where F_g = 5th-percentile \|F\|.
 - **vibration present**: 20–200 Hz force RMS > session-median RMS.
 
-with hysteresis (0.6), min-contact 0.10 s, gap-merge 0.10 s. Result: contact
-fraction **0.59 / 0.59 / 0.65**, 22 / 34 / 22 segments. All thresholds live in
-`configs/extract.yaml`.
+with hysteresis (0.6), min-contact 0.10 s, gap-merge 0.10 s. Result across the
+12 passes: contact fraction **0.56–0.74**, **7–59** segments per pass. All
+thresholds live in `configs/extract.yaml`.
 
 ## 4. Roughness features
 
@@ -65,10 +71,14 @@ a plane (workpiece is a fixtured near-flat plate); the two in-plane principal
 axes are (u, v); patches are 10 mm (u, v) bins. Any pass's contact point is
 projected to its (u, v) bin.
 
-**Cross-pass registration check (validates rigid fixturing):** contact-point
-centroids agree to **7–37 mm** across passes; bbox sizes are comparable
-(~0.03 × 0.10–0.19 × 0.09 m). Patches visited by **all 3 passes: 8**; by ≥2: 27;
-union: 71. The 8-patch triple-overlap is the (thin) basis for Phase 3.
+**Cross-pass registration check (rigid fixturing):** contact-point centroids
+agree to **4–126 mm** pairwise across the 12 passes (median 35 mm) — tighter
+between adjacent passes, looser between the extremes, consistent with rigid
+fixturing plus genuinely different human coverage per pass (not a registration
+drift, since the plate is bolted). Patch coverage: **union 158**; visited by
+**≥2 passes: 99**; by **≥3 passes: 71**; by all 12: 0. The **71 patches with ≥3
+coverage** are the basis for Phase 3 (vs the thin 8-patch triple-overlap of the
+earlier 3-pass run).
 
 ## 6. Geometric / depth path (option c) — attempted, NOT viable
 
