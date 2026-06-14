@@ -156,6 +156,7 @@ def part_a(root, passes) -> dict:
     r2 = float(1 - np.var(resid) / np.var(Lbp))
     resid_pass_med = [float(np.median(resid[pass_arr == pi])) for pi in range(npass)]
     raw_pass_mean = [float(np.mean(Lbp[pass_arr == pi])) for pi in range(npass)]
+    n_chunks_per_pass = [int((pass_arr == pi).sum()) for pi in range(npass)]
 
     # within-pass drive-model fit quality (is the steep nf coef real, not a
     # between-pass artefact?): median R2 of per-pass feed+nf regression
@@ -194,6 +195,7 @@ def part_a(root, passes) -> dict:
         "drive_coef_lognf": float(coef[1]),
         "drive_R2": r2,
         "resid_pass_median": resid_pass_med,
+        "n_contact_chunks_per_pass": n_chunks_per_pass,
         "resid_trend_corr": corr(resid_pass_med),
         "resid_spearman": float(spearmanr(x, resid_pass_med, nan_policy="omit").statistic),
         "n_contact_chunks_total": int(len(Lbp)),
@@ -269,6 +271,15 @@ def render_part_a(a) -> str:
           "per-pass progress label on this data — same confound that sank the "
           "force-vibration ratio. Part B (per-patch) is moot for a progress "
           "label, but still reported for completeness.\n")
+    w("**Interface artifact.** This per-pass scalar is serialized to "
+      "`reports/03c_audio_progress.json` (schema: "
+      "`reports/03c_audio_progress.schema.md`) — the consumable the planner "
+      "(`approaches/ar_planner/audio_progress.py`) polls. It carries the "
+      "pooled-4655-chunk-model residual `per_pass` series, "
+      f"`verdict_part_a={'GREEN' if survives else 'RED'}`, the `usable` flag, "
+      "and `per_pass_n_contact_chunks` so a consumer can gate near-aborted "
+      "passes (e.g. pass_05 = 94 chunks). Serialization of Part A only — no new "
+      "analysis.\n")
     return "\n".join(L), survives
 
 
@@ -625,6 +636,59 @@ def render_part_c(c) -> str:
     return "\n".join(L)
 
 
+PROGRESS_JSON = REPO / "reports/03c_audio_progress.json"
+
+
+def emit_progress_json(a) -> Path:
+    """Serialize Part A's per-pass drive-conditioned audio progress into the
+    consumable interface artifact the planner polls (approaches/ar_planner/
+    audio_progress.py canonical schema). Serialization only -- no new analysis;
+    `per_pass` is the pooled-4655-chunk-model residual median per pass.
+    """
+    npass = a["npass"]
+    pass_ids = [f"pass_{i:02d}" for i in range(npass)]
+    survives = a["resid_trend_corr"] < -0.3
+    doc = {
+        "signal_name": "audio_1_10kHz_driveconditioned_resid_logpower",
+        "description": (
+            "Per-pass median of the drive-conditioned 1-10 kHz contact-audio "
+            "band-power residual. Drive model log(bandpower) ~ a*log(feed) + "
+            "b*log(normal_force) + c fitted ONCE over all "
+            f"{a['n_contact_chunks_total']} contact audio chunks (pooled), not a "
+            "per-pass self-fit. Lower = smoother. Global per-pass scalar, NOT "
+            "per-patch (reports/03c Part B = single mic is global-only for "
+            "spatial)."),
+        "drive_conditioned": True,
+        "drive_model": {
+            "form": "log(bandpower) ~ alpha*log(feed) + beta*log(normal_force) + c",
+            "alpha_logfeed": a["drive_coef_logfeed"],
+            "beta_lognormalforce": a["drive_coef_lognf"],
+            "R2": a["drive_R2"],
+            "n_contact_chunks": a["n_contact_chunks_total"],
+        },
+        "lower_is_smoother": True,
+        "verdict_part_a": "GREEN" if survives else "RED",
+        "usable": bool(survives),
+        "trend_corr_with_pass": a["resid_trend_corr"],
+        "trend_spearman_with_pass": a["resid_spearman"],
+        "trend_perm_p": a["resid_trend_perm_p"],
+        "per_pass": {pid: a["resid_pass_median"][i] for i, pid in enumerate(pass_ids)},
+        "per_pass_n_contact_chunks": {
+            pid: a["n_contact_chunks_per_pass"][i] for i, pid in enumerate(pass_ids)},
+        "source": "reports/03c_audio_and_anomaly.md Part A; commit via scripts/03c_audio_anomaly.py",
+        "schema_doc": "reports/03c_audio_progress.schema.md",
+        "caveats": [
+            "Per-pass GLOBAL scalar (one scene mic); no per-patch label (Part B YELLOW).",
+            "Single run; no repeat to rule out tool-wear/warmup tracking pass index.",
+            "Per-chunk band power is bimodal; per_pass uses the residual MEDIAN.",
+            "Gate near-aborted passes via per_pass_n_contact_chunks "
+            "(e.g. pass_05 has few chunks).",
+        ],
+    }
+    PROGRESS_JSON.write_text(json.dumps(doc, indent=1))
+    return PROGRESS_JSON
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--part", choices=["A", "B", "C", "all"], default="all")
@@ -634,6 +698,8 @@ def main() -> int:
 
     a = part_a(root, passes)
     sec_a, _ = render_part_a(a)
+    pj = emit_progress_json(a)
+    print(f"emitted {pj}")
     out = {"A": a}
     text = sec_a + "\n"
     if args.part in ("B", "all"):

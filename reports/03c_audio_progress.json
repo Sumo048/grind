@@ -1,0 +1,54 @@
+{
+ "signal_name": "audio_1_10kHz_driveconditioned_resid_logpower",
+ "description": "Per-pass median of the drive-conditioned 1-10 kHz contact-audio band-power residual. Drive model log(bandpower) ~ a*log(feed) + b*log(normal_force) + c fitted ONCE over all 4655 contact audio chunks (pooled), not a per-pass self-fit. Lower = smoother. Global per-pass scalar, NOT per-patch (reports/03c Part B = single mic is global-only for spatial).",
+ "drive_conditioned": true,
+ "drive_model": {
+  "form": "log(bandpower) ~ alpha*log(feed) + beta*log(normal_force) + c",
+  "alpha_logfeed": 0.4664063719261727,
+  "beta_lognormalforce": 5.655144819368532,
+  "R2": 0.5845631062224173,
+  "n_contact_chunks": 4655
+ },
+ "lower_is_smoother": true,
+ "verdict_part_a": "GREEN",
+ "usable": true,
+ "trend_corr_with_pass": -0.6423585818599493,
+ "trend_spearman_with_pass": -0.6293706293706295,
+ "trend_perm_p": 0.0234,
+ "per_pass": {
+  "pass_00": 2.2935641247023018,
+  "pass_01": 1.1875609733198145,
+  "pass_02": 0.5784480924271449,
+  "pass_03": 0.006471256631554567,
+  "pass_04": -1.360053710314446,
+  "pass_05": -2.5299957237309734,
+  "pass_06": 0.06889116559460806,
+  "pass_07": -0.5815717028152942,
+  "pass_08": -1.507865474236239,
+  "pass_09": -1.5079663039616085,
+  "pass_10": -0.22263873917006194,
+  "pass_11": -1.1863123521924832
+ },
+ "per_pass_n_contact_chunks": {
+  "pass_00": 666,
+  "pass_01": 148,
+  "pass_02": 561,
+  "pass_03": 412,
+  "pass_04": 609,
+  "pass_05": 94,
+  "pass_06": 780,
+  "pass_07": 316,
+  "pass_08": 236,
+  "pass_09": 423,
+  "pass_10": 199,
+  "pass_11": 211
+ },
+ "source": "reports/03c_audio_and_anomaly.md Part A; commit via scripts/03c_audio_anomaly.py",
+ "schema_doc": "reports/03c_audio_progress.schema.md",
+ "caveats": [
+  "Per-pass GLOBAL scalar (one scene mic); no per-patch label (Part B YELLOW).",
+  "Single run; no repeat to rule out tool-wear/warmup tracking pass index.",
+  "Per-chunk band power is bimodal; per_pass uses the residual MEDIAN.",
+  "Gate near-aborted passes via per_pass_n_contact_chunks (e.g. pass_05 has few chunks)."
+ ]
+}

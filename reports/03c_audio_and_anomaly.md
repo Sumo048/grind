@@ -39,6 +39,8 @@ Pooled over **4655** contact audio chunks: `log(bandpower) = α·log(feed) + β�
 
 **GREEN (qualified).** The audio fall **survives** drive-conditioning (raw -0.69 → residual -0.64): feed/force barely taper across passes (A1), and after removing them the 1–10 kHz band power still trends down across the smoothing progression. The fall happens at ~constant drive, so it is consistent with a genuine surface effect, not a gentler grind. Qualifications: it is a *per-pass global* label (one mic), a *single run* (no repeat to rule out tool-wear/warmup tracking pass index), and per-chunk power is bimodal. Part B tests whether any spatial/per-patch structure exists; B5 notes a single channel cannot separate direct contact sound from room reverb.
 
+**Interface artifact.** This per-pass scalar is serialized to `reports/03c_audio_progress.json` (schema: `reports/03c_audio_progress.schema.md`) — the consumable the planner (`approaches/ar_planner/audio_progress.py`) polls. It carries the pooled-4655-chunk-model residual `per_pass` series, `verdict_part_a=GREEN`, the `usable` flag, and `per_pass_n_contact_chunks` so a consumer can gate near-aborted passes (e.g. pass_05 = 94 chunks). Serialization of Part A only — no new analysis.
+
 
 ## B. Can a single mic give a per-patch audio label?
 
