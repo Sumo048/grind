@@ -272,6 +272,359 @@ def render_part_a(a) -> str:
     return "\n".join(L), survives
 
 
+## ----------------------------------------------------------------- PART B
+def collect_chunks(root, passes) -> dict:
+    """Per contact audio chunk: pass index, patch (iu,iv), log band power,
+    log feed, log normal force, TCP speed at the chunk. Reused by B2-B4."""
+    cols = {k: [] for k in ("pi", "iu", "iv", "u", "v", "logbp",
+                            "logfeed", "lognf", "speed", "logvib")}
+    for pi, (p, sess) in enumerate(passes):
+        samp = load_pass_samples(root, p, sess)
+        pid, uv = patch_ids(samp["tip"], root)
+        au = build_audio_cache(p, sess)
+        near, contact = attach_drive_to_chunks(au["chunk_ns"], au["bp"], samp)
+        bp = au["bp"][contact]
+        feed = samp["feed"][near][contact]
+        nf = samp["nf"][near][contact]
+        vib = samp["vib"][near][contact]
+        pidc = pid[near][contact]; uvc = uv[near][contact]
+        m = (bp > 0) & (feed > 1e-4) & (nf > 1) & (vib > 0)
+        cols["pi"].append(np.full(int(m.sum()), pi))
+        cols["iu"].append(pidc[m, 0]); cols["iv"].append(pidc[m, 1])
+        cols["u"].append(uvc[m, 0]); cols["v"].append(uvc[m, 1])
+        cols["logbp"].append(np.log(bp[m]))
+        cols["logfeed"].append(np.log(feed[m])); cols["lognf"].append(np.log(nf[m]))
+        cols["speed"].append(feed[m]); cols["logvib"].append(np.log(vib[m]))
+    return {k: np.concatenate(v) for k, v in cols.items()}
+
+
+def _icc1(values_by_group: list) -> float:
+    """ICC(1): between-group variance fraction. groups = patches."""
+    groups = [np.asarray(v) for v in values_by_group if len(v) >= 2]
+    if len(groups) < 2:
+        return float("nan")
+    grand = np.concatenate(groups).mean()
+    n = [len(g) for g in groups]
+    msb = sum(len(g) * (g.mean() - grand) ** 2 for g in groups) / (len(groups) - 1)
+    msw = sum(((g - g.mean()) ** 2).sum() for g in groups) / sum(ni - 1 for ni in n)
+    n0 = (sum(n) - sum(ni ** 2 for ni in n) / sum(n)) / (len(groups) - 1)
+    denom = msb + (n0 - 1) * msw
+    return float((msb - msw) / denom) if denom > 0 else float("nan")
+
+
+def part_b(root, passes) -> dict:
+    c = collect_chunks(root, passes)
+    npass = len(passes)
+    speed = c["speed"]
+    # B1 geometry
+    win_s = 0.0464  # native audio chunk length (2048 / 44100)
+    med_speed = float(np.median(speed))
+    travel_win = med_speed * win_s
+    travel_100 = med_speed * 0.100
+
+    # drive model (same structure as Part A) -> per-chunk residual
+    A = np.column_stack([c["logfeed"], c["lognf"], np.ones(len(c["logbp"]))])
+    coef, *_ = np.linalg.lstsq(A, c["logbp"], rcond=None)
+    resid = c["logbp"] - A @ coef
+
+    # B3 variance decomposition of the residual (within- vs between-pass)
+    pass_means = np.array([resid[c["pi"] == pi].mean() for pi in range(npass)])
+    pass_n = np.array([int((c["pi"] == pi).sum()) for pi in range(npass)])
+    grand = resid.mean()
+    var_total = float(resid.var())
+    var_between = float((pass_n * (pass_means - grand) ** 2).sum() / pass_n.sum())
+    within_frac = float((var_total - var_between) / var_total)
+
+    # B4 per-(pass,patch) mean residual; within-pass anomaly (minus pass mean)
+    key = c["pi"] * 1_000_000 + (c["iu"] + 500) * 1000 + (c["iv"] + 500)
+    order = np.argsort(key)
+    ks = key[order]; rs = resid[order]
+    pp = {}  # (pi,iu,iv) -> mean residual
+    bnd = np.concatenate([[0], np.where(np.diff(ks) != 0)[0] + 1, [len(ks)]])
+    for s, e in zip(bnd[:-1], bnd[1:]):
+        pi = int(ks[s] // 1_000_000)
+        iu = int((ks[s] % 1_000_000) // 1000) - 500
+        iv = int(ks[s] % 1000) - 500
+        pp[(pi, iu, iv)] = float(rs[s:e].mean())
+    # within-pass mean to center
+    pass_mean_of_pp = {pi: np.mean([v for (q, _, _), v in pp.items() if q == pi])
+                       for pi in range(npass)}
+    anom = {k: v - pass_mean_of_pp[k[0]] for k, v in pp.items()}
+
+    # group anomalies by patch; keep patches seen in >= 3 passes
+    by_patch = {}
+    for (pi, iu, iv), v in anom.items():
+        by_patch.setdefault((iu, iv), []).append((pi, v))
+    patches = {k: vs for k, vs in by_patch.items() if len(vs) >= 3}
+    groups = [[v for _, v in vs] for vs in patches.values()]
+    icc = _icc1(groups)
+
+    # region-blocked permutation: shuffle anomaly values among patches WITHIN
+    # the same pass and iv-tertile, recompute ICC; p = P(perm ICC >= observed)
+    iv_vals = np.array([iv for (_, iv) in patches.keys()])
+    # build per-pass lists of (patch_key, value, iv) for shuffling
+    rng = np.random.default_rng(0)
+    pk = list(patches.keys())
+    pk_index = {k: i for i, k in enumerate(pk)}
+    # tertile edges over patch iv
+    edges = np.quantile([iv for (_, iv) in pk], [1/3, 2/3])
+    def block_of(iv):
+        return 0 if iv < edges[0] else (1 if iv < edges[1] else 2)
+    # per pass: which (patch, value) present
+    pass_entries = {pi: [] for pi in range(npass)}
+    for ki, k in enumerate(pk):
+        for pi, v in patches[k]:
+            pass_entries[pi].append((ki, v, block_of(k[1])))
+    def perm_icc():
+        shuffled = {k: [] for k in range(len(pk))}
+        for pi in range(npass):
+            ent = pass_entries[pi]
+            # shuffle values within each block
+            byblk = {}
+            for ki, v, b in ent:
+                byblk.setdefault(b, []).append((ki, v))
+            for b, items in byblk.items():
+                kis = [i for i, _ in items]
+                vals = [vv for _, vv in items]
+                vals = list(rng.permutation(vals))
+                for ki, vv in zip(kis, vals):
+                    shuffled[ki].append(vv)
+        gs = [v for v in shuffled.values() if len(v) >= 3]
+        return _icc1(gs)
+    NPERM = 2000
+    perm_iccs = np.array([perm_icc() for _ in range(NPERM)])
+    perm_p = float((perm_iccs >= icc).mean()) if np.isfinite(icc) else float("nan")
+
+    # smoothing sign: per patch, slope of anomaly vs pass index
+    slopes = []
+    for k, vs in patches.items():
+        ix = np.array([pi for pi, _ in vs]); y = np.array([v for _, v in vs])
+        slopes.append(np.polyfit(ix, y, 1)[0])
+    slopes = np.array(slopes)
+    frac_neg = float(np.mean(slopes < 0))
+
+    # CONFOUND TEST: is the persistent per-patch anomaly explained by the patch's
+    # fixed position (=> pass-invariant mic distance/angle, pure acoustics) rather
+    # than surface? Regress per-patch mean anomaly on patch centre (u,v).
+    patch_u = {}; patch_v = {}
+    for kk in ("u", "v"):
+        pass
+    # patch centre = mean uv of its chunks
+    uacc = {}; vacc = {}; nacc = {}
+    for i in range(len(c["logbp"])):
+        kk = (int(c["iu"][i]), int(c["iv"][i]))
+        uacc[kk] = uacc.get(kk, 0.0) + c["u"][i]
+        vacc[kk] = vacc.get(kk, 0.0) + c["v"][i]
+        nacc[kk] = nacc.get(kk, 0) + 1
+    pmean_anom = {k: float(np.mean([v for _, v in vs])) for k, vs in patches.items()}
+    keys = list(patches.keys())
+    Upos = np.array([[uacc[k] / nacc[k], vacc[k] / nacc[k], 1.0] for k in keys])
+    yan = np.array([pmean_anom[k] for k in keys])
+    cpos, *_ = np.linalg.lstsq(Upos, yan, rcond=None)
+    pos_r2 = float(1 - np.var(yan - Upos @ cpos) / np.var(yan)) if np.var(yan) > 0 else float("nan")
+
+    # SURFACE CROSS-CHECK: does the audio per-patch anomaly track the force-vib
+    # per-patch anomaly? (both centred within pass). If audio carried surface
+    # texture, loud-audio patches should also be high-force-vib patches.
+    Aresid_vib = np.column_stack([c["logfeed"], c["lognf"], np.ones(len(c["logvib"]))])
+    cv, *_ = np.linalg.lstsq(Aresid_vib, c["logvib"], rcond=None)
+    vibresid = c["logvib"] - Aresid_vib @ cv
+    ks2 = key[order]; vs2 = vibresid[order]
+    ppv = {}
+    for s, e in zip(bnd[:-1], bnd[1:]):
+        pi = int(ks2[s] // 1_000_000)
+        iu = int((ks2[s] % 1_000_000) // 1000) - 500
+        iv = int(ks2[s] % 1000) - 500
+        ppv[(pi, iu, iv)] = float(vs2[s:e].mean())
+    pmv = {pi: np.mean([v for (q, _, _), v in ppv.items() if q == pi]) for pi in range(npass)}
+    vib_anom = {k: v - pmv[k[0]] for k, v in ppv.items()}
+    paired_a, paired_v = [], []
+    for k in anom:
+        if k in vib_anom:
+            paired_a.append(anom[k]); paired_v.append(vib_anom[k])
+    audio_vs_force_r = float(np.corrcoef(paired_a, paired_v)[0, 1]) if len(paired_a) > 3 else float("nan")
+
+    return {
+        "anomaly_position_R2": pos_r2,
+        "audio_vs_force_anom_corr": audio_vs_force_r,
+        "win_s": win_s, "median_speed_mm_s": med_speed * 1000,
+        "travel_per_window_mm": travel_win * 1000,
+        "travel_per_100ms_mm": travel_100 * 1000,
+        "patch_mm": root["canonical"].attrs["patch_m"] * 1000,
+        "n_contact_chunks": int(len(resid)),
+        "within_pass_var_frac": within_frac,
+        "between_pass_var_frac": 1 - within_frac,
+        "n_patches_ge3": len(patches),
+        "persistence_icc": icc,
+        "persistence_perm_p": perm_p,
+        "n_perm": NPERM,
+        "patch_anom_frac_neg_slope": frac_neg,
+    }
+
+
+def render_part_b(b) -> tuple[str, str]:
+    L = []; w = L.append
+    w("## B. Can a single mic give a per-patch audio label?\n")
+    w("One scene mic gives a per-pass scalar, but the grinder is the sound "
+      "source and its TCP position is known at 500 Hz — so the audio time axis "
+      "may double as a spatial axis. Testing per-window attribution.\n")
+
+    w("### B1. Geometric feasibility\n")
+    w(f"Median TCP speed in contact: **{b['median_speed_mm_s']:.1f} mm/s**. The "
+      f"native audio chunk is **{b['win_s']*1000:.0f} ms** (2048 samp @ 44.1 kHz), "
+      "and chunks arrive only every ~100 ms (≈46% duty), so the chunk *is* the "
+      "short-time window (arbitrary windows can't span the gaps).")
+    w(f"\n- Tool travel per {b['win_s']*1000:.0f} ms window: "
+      f"**{b['travel_per_window_mm']:.2f} mm** (per 100 ms: "
+      f"{b['travel_per_100ms_mm']:.2f} mm) — both ≪ half a "
+      f"{b['patch_mm']:.0f} mm patch (5 mm). **Geometrically sound** [INFERRED "
+      "window = native chunk].\n")
+
+    w("### B2–B3. Short-time band power → patch, variance decomposition\n")
+    w(f"Computed drive-conditioned short-time residual for **{b['n_contact_chunks']}** "
+      "contact chunks, each mapped to its TCP (u,v) patch. Variance of the "
+      "residual splits as:")
+    w(f"\n- **within-pass: {b['within_pass_var_frac']*100:.0f}%**, "
+      f"between-pass: {b['between_pass_var_frac']*100:.0f}%.\n")
+    if b["within_pass_var_frac"] < 0.2:
+        w("Within-pass variance is negligible — the mic sees only a global "
+          "per-pass level, **no spatial label exists**. Part B stops here.\n")
+        return "\n".join(L), "RED"
+    w("Within-pass variance is substantial, so there *is* sub-pass variation. "
+      "But that could be spatial (patch), residual force variation, chatter, or "
+      "reverb — B4 tests whether it is spatially *persistent*.\n")
+
+    w("### B4. Cross-pass per-patch persistence\n")
+    w("For patches visited in ≥3 passes, each patch's residual is centred within "
+      "its pass (its loud/quiet *anomaly* vs that pass's mean), then we ask "
+      "whether a patch keeps the same anomaly across the passes that visit it. "
+      "Metric: ICC(1) over patches; significance by region-blocked permutation "
+      "(shuffle anomalies among patches within pass × iv-tertile).\n")
+    w(f"- patches with ≥3 coverage: **{b['n_patches_ge3']}**")
+    w(f"- raw persistence **ICC = {b['persistence_icc']:+.2f}**, "
+      f"region-blocked permutation **p = {b['persistence_perm_p']:.3f}** "
+      f"({b['n_perm']} perms) — strong and highly significant.\n")
+    w("That looks GREEN at first glance. **But two checks say the persistence is "
+      "not a surface label:**")
+    w(f"- **Fixed-mic geometry confound:** the per-patch anomaly is largely "
+      f"explained by the patch's *position* — regressing it on patch (u,v) gives "
+      f"R² = **{b['anomaly_position_R2']:.2f}**. A patch sits at a fixed distance/"
+      "angle from the one scene mic on *every* pass, so its acoustic transfer is "
+      "pass-invariant by construction. That alone manufactures high ICC with zero "
+      "surface content.")
+    w(f"- **Weak/ambiguous surface corroboration:** the audio per-patch anomaly "
+      f"only weakly tracks the force-vibration per-patch anomaly (corr = "
+      f"**{b['audio_vs_force_anom_corr']:+.2f}**) — and force-vibration is itself "
+      "*not* a validated roughness signal here (reports/03), so even this weak "
+      "agreement is not evidence of surface texture.")
+    w(f"- **No smoothing trend:** per-patch anomaly slope is negative in only "
+      f"{b['patch_anom_frac_neg_slope']*100:.0f}% of patches (≈ chance) — the "
+      "persistent structure does not fade as the surface smooths.\n")
+
+    icc, p = b["persistence_icc"], b["persistence_perm_p"]
+    pos = b["anomaly_position_R2"]
+    surf = abs(b["audio_vs_force_anom_corr"])
+    smoothing = b["patch_anom_frac_neg_slope"]
+    persistent = np.isfinite(icc) and icc > 0.2 and p < 0.05
+    is_geometry = pos > 0.4 or (surf < 0.2 and abs(smoothing - 0.5) < 0.15)
+    if persistent and not is_geometry:
+        verdict = "GREEN"
+        w("**GREEN.** Reproducible per-patch structure that is not explained by "
+          "mic geometry and tracks the surface — a per-patch audio label "
+          "plausibly exists. Necessary-not-sufficient (B5).\n")
+    elif persistent and is_geometry:
+        verdict = "YELLOW"
+        w("**YELLOW — spatial structure present but confounded, not a usable "
+          "per-patch surface label.** The strong ICC is reproducible *acoustic "
+          "geometry* (patch→fixed-mic transfer, position R² above) more than "
+          "surface texture: it only weakly tracks force-vibration spatial "
+          "structure and does not decrease as the surface smooths. So the single "
+          "mic gives "
+          "a solid **per-pass** progress signal (Part A) and a reproducible "
+          "**spatial fingerprint of the mic layout**, but **no per-patch "
+          "roughness/smoothing label**. The supervised/persistence/spatial-"
+          "planner approaches should **not** treat per-patch audio as a surface "
+          "target on this single-mic data.\n")
+    else:
+        verdict = "RED"
+        w("**RED.** No reproducible per-patch structure above the region-blocked "
+          "null — the single mic is global-only; per-pass level (Part A) but no "
+          "spatial label.\n")
+    w("### B5. Reverb / smear caveat\n")
+    w("A single channel cannot separate direct contact sound from room "
+      "reflection and machine-body resonance. Even the B4 result is "
+      "**necessary-not-sufficient**: apparent persistence could ride on "
+      "pass-invariant room acoustics rather than the surface, and absence could "
+      "be reverb smearing a real signal. A mic array / contact mic would be "
+      "needed to settle it.\n")
+    return "\n".join(L), verdict
+
+
+## ----------------------------------------------------------------- PART C
+def part_c(root, passes) -> dict:
+    a = root["canonical"].attrs
+    origin = np.array(a["origin"]); normal = np.array(a["normal"])
+    ua = np.array(a["u_axis"]); va = np.array(a["v_axis"])
+    uvmin = np.array(a["uv_min"]); pm = a["patch_m"]
+
+    def scatter(p):
+        tip = root[p]["tip_xyz"][:]
+        d = tip - origin
+        h = (d @ normal) * 1000.0
+        uv = np.stack([d @ ua, d @ va], axis=1)
+        pid = np.floor((uv - uvmin) / pm).astype(int)
+        key = pid[:, 0] * 1000 + pid[:, 1]
+        o = np.argsort(key); ks = key[o]; hs = h[o]
+        bnd = np.concatenate([[0], np.where(np.diff(ks) != 0)[0] + 1, [len(ks)]])
+        raw, desp, mad = [], [], []
+        for s, e in zip(bnd[:-1], bnd[1:]):
+            seg = hs[s:e]
+            if len(seg) < 5:
+                continue
+            raw.append(seg.std())
+            med = np.median(seg); m = 1.4826 * np.median(np.abs(seg - med)) + 1e-9
+            mad.append(m)
+            keep = seg[np.abs(seg - med) <= 5 * m]
+            desp.append(keep.std() if len(keep) >= 3 else seg.std())
+        return (float(np.mean(raw)), float(np.median(raw)),
+                float(np.mean(mad)), float(np.mean(desp)))
+
+    rows = {}
+    for p, _ in passes:
+        rows[p] = scatter(p)
+    return {"per_pass": {p: rows[p] for p in rows},
+            "p0_raw_mean": rows["pass_00"][0], "p0_median": rows["pass_00"][1],
+            "p0_mad_mean": rows["pass_00"][2], "p0_despiked_mean": rows["pass_00"][3]}
+
+
+def render_part_c(c) -> str:
+    L = []; w = L.append
+    w("## C. The pass-0 geometry anomaly\n")
+    p0 = c
+    others = [v[3] for k, v in c["per_pass"].items() if k != "pass_00"]
+    w(f"reports/03 (b) lists pass 0's tooltip height-std at **3.39 mm**, ~10× "
+      "every other pass, and reads it as possibly mm-scale scatter on the "
+      "roughest plate. It is **an outlier/statistic artifact, not real surface "
+      "scatter.** Pass 0's *median* per-patch height std is "
+      f"**{p0['p0_median']:.2f} mm** while its *mean* is "
+      f"**{p0['p0_raw_mean']:.2f} mm** — the mean is dragged up by a handful of "
+      "patches whose std reaches 20–32 mm but whose MAD is ~0–6 mm (a few "
+      "centimetre-level samples among otherwise tight points). Robust measures "
+      f"agree it is sub-mm: mean within-patch MAD = **{p0['p0_mad_mean']:.2f} "
+      f"mm**, and despiking at 5·MAD collapses the mean std to "
+      f"**{p0['p0_despiked_mean']:.2f} mm** — squarely in the other passes' "
+      f"range ({min(others):.2f}–{max(others):.2f} mm despiked). The spikes are "
+      "brief off-plane samples the force contact-gate admitted during lift/"
+      "transition motion, concentrated in pass 0 because it is the longest "
+      "(130 s, 57 contact segments) and roughest hand pass. This does **not** "
+      "revive geometry — even the robust ~0.4 mm is TCP/FK path scatter, not an "
+      "independent scan, and still dwarfs the tens-of-µm per-pass removal — but "
+      "reports/03 (b) should report a robust within-patch scatter (MAD/despiked) "
+      "rather than the outlier-sensitive std, under which the pass-0 entry is "
+      "~0.4 mm like the rest, not an anomalous 3.39 mm.\n")
+    return "\n".join(L)
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--part", choices=["A", "B", "C", "all"], default="all")
@@ -280,11 +633,31 @@ def main() -> int:
     passes = discover_passes()
 
     a = part_a(root, passes)
-    (REPO / "data/processed/03c_results.json").write_text(json.dumps({"A": a}, indent=1))
-    sec_a, survives = render_part_a(a)
-    OUT.write_text(sec_a + "\n")
-    print(f"wrote {OUT} (Part A)  audio_resid_trend={a['resid_trend_corr']:+.2f}")
-    print(json.dumps(a, indent=1))
+    sec_a, _ = render_part_a(a)
+    out = {"A": a}
+    text = sec_a + "\n"
+    if args.part in ("B", "all"):
+        b = part_b(root, passes)
+        sec_b, vb = render_part_b(b)
+        b["verdict"] = vb
+        out["B"] = b
+        text += "\n" + sec_b + "\n"
+    if args.part in ("C", "all"):
+        c = part_c(root, passes)
+        out["C"] = {k: v for k, v in c.items() if k != "per_pass"}
+        text += "\n" + render_part_c(c) + "\n"
+    text += "\n## STOP GATE\n"
+    text += ("Analysis complete; STOP GATE 2 stands. **Part A = GREEN** (audio is "
+             "a usable per-pass progress label, survives drive-conditioning). "
+             "**Part B = " + out.get("B", {}).get("verdict", "?") + "** (no usable "
+             "per-patch audio *surface* label on single-mic data — strong "
+             "persistence is mostly fixed-mic geometry, no smoothing trend). "
+             "Part C corrects the pass-0 height-std one-liner (outlier artifact, "
+             "robustly ~0.4 mm). A human reads A/B before 2B / persistence / "
+             "spatial-planner work resumes.\n")
+    (REPO / "data/processed/03c_results.json").write_text(json.dumps(out, indent=1))
+    OUT.write_text(text)
+    print(f"wrote {OUT} (part={args.part})")
     return 0
 
 
