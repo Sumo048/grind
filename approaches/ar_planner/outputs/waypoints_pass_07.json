@@ -1,0 +1,391 @@
+{
+ "schema_version": "1.0",
+ "approach": "ar_planner",
+ "source_pass": "pass_07",
+ "source_session": "grinding_20260605_155649",
+ "frame": {
+  "name": "object",
+  "base_frame": "ur20_base",
+  "T_base_object": {
+   "origin_m": [
+    -1.0253002590568208,
+    0.4752109599277889,
+    0.3206968022485935
+   ],
+   "x_axis": [
+    0.0037114933457116335,
+    0.881008238764325,
+    0.47308636425765477
+   ],
+   "y_axis": [
+    -0.06763271357124774,
+    0.47222752044049776,
+    -0.8788782537949202
+   ],
+   "z_axis": [
+    -0.997703383211731,
+    -0.028734163777650437,
+    0.061337647166033876
+   ]
+  }
+ },
+ "roughness": {
+  "definition": "full coverage: uniform score 1.0 over the object extent (per-pass adaptive z-band occupancy grid + closing + largest connected component); NO roughness mask \u2014 no per-patch smoothing label exists (force is a well-powered negative; reports/03)",
+  "units": "dimensionless (uniform 1.0)",
+  "threshold_used": 0.0
+ },
+ "dwell": {
+  "definition": "dwell_weight is dimensionless, proportional to local roughness, normalized so the mean over all waypoints in this file is 1.0",
+  "usage": "controller multiplies its nominal per-waypoint dwell time by dwell_weight"
+ },
+ "stats": {
+  "n_waypoints": 21,
+  "n_clusters": 1,
+  "flagged_area_fraction": 1.0,
+  "extent": {
+   "z_band_m": 0.008083532913485021,
+   "z_median_m": 8.532790872382636e-05,
+   "z_robust_sigma_m": 0.005389021942323348,
+   "n_onplane_pts": 10040,
+   "n_cells": 29
+  }
+ },
+ "waypoints": [
+  {
+   "order": 0,
+   "position_m": [
+    -0.024037223149056566,
+    0.025999049293219712,
+    0.0009540278437677812
+   ],
+   "normal": [
+    0.269224775954415,
+    -0.26277954872808407,
+    0.9265338249532824
+   ],
+   "cluster_id": 0,
+   "roughness": 1.0,
+   "dwell_weight": 1.0
+  },
+  {
+   "order": 1,
+   "position_m": [
+    -0.01903732170188995,
+    0.02603044226410645,
+    0.00022945390781692814
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "cluster_id": 0,
+   "roughness": 1.0,
+   "dwell_weight": 1.0
+  },
+  {
+   "order": 2,
+   "position_m": [
+    0.04096021450252862,
+    0.026407149870695142,
+    0.0005749864659957852
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "cluster_id": 0,
+   "roughness": 1.0,
+   "dwell_weight": 1.0
+  },
+  {
+   "order": 3,
+   "position_m": [
+    0.04596011594969524,
+    0.02643854284158188,
+    0.00306253380762481
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "cluster_id": 0,
+   "roughness": 1.0,
+   "dwell_weight": 1.0
+  },
+  {
+   "order": 4,
+   "position_m": [
+    0.03593000352550128,
+    0.03637576370437157,
+    -0.004022417908368439
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "cluster_id": 0,
+   "roughness": 1.0,
+   "dwell_weight": 1.0
+  },
+  {
+   "order": 5,
+   "position_m": [
+    0.03093010207833466,
+    0.036344370733484836,
+    -0.003589014126522315
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "cluster_id": 0,
+   "roughness": 1.0,
+   "dwell_weight": 1.0
+  },
+  {
+   "order": 6,
+   "position_m": [
+    0.025930200631168028,
+    0.03631297776259809,
+    -0.003603992518497568
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "cluster_id": 0,
+   "roughness": 1.0,
+   "dwell_weight": 1.0
+  },
+  {
+   "order": 7,
+   "position_m": [
+    0.0209302991840014,
+    0.036281584791711355,
+    -0.011078785299678361
+   ],
+   "normal": [
+    -0.012769138620430272,
+    -0.07153802937845019,
+    0.9973561347139447
+   ],
+   "cluster_id": 0,
+   "roughness": 1.0,
+   "dwell_weight": 1.0
+  },
+  {
+   "order": 8,
+   "position_m": [
+    0.015930397736834776,
+    0.03625019182082461,
+    -0.009285681352693767
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "cluster_id": 0,
+   "roughness": 1.0,
+   "dwell_weight": 1.0
+  },
+  {
+   "order": 9,
+   "position_m": [
+    0.01093049628966815,
+    0.036218798849937874,
+    -0.0033614393481232094
+   ],
+   "normal": [
+    0.35750023459103697,
+    -0.9273391205925005,
+    0.11061526877461836
+   ],
+   "cluster_id": 0,
+   "roughness": 1.0,
+   "dwell_weight": 1.0
+  },
+  {
+   "order": 10,
+   "position_m": [
+    0.005930594842501525,
+    0.03618740587905113,
+    -0.003128830664270679
+   ],
+   "normal": [
+    0.19846229850826905,
+    0.290057273509156,
+    0.9362048355756604
+   ],
+   "cluster_id": 0,
+   "roughness": 1.0,
+   "dwell_weight": 1.0
+  },
+  {
+   "order": 11,
+   "position_m": [
+    0.0009306933953348988,
+    0.03615601290816439,
+    -0.0030811114432607134
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "cluster_id": 0,
+   "roughness": 1.0,
+   "dwell_weight": 1.0
+  },
+  {
+   "order": 12,
+   "position_m": [
+    -0.0040692080518317285,
+    0.036124619937277655,
+    -0.0030955493968341445
+   ],
+   "normal": [
+    0.022980752967521414,
+    0.04338638839911034,
+    0.9987940259606719
+   ],
+   "cluster_id": 0,
+   "roughness": 1.0,
+   "dwell_weight": 1.0
+  },
+  {
+   "order": 13,
+   "position_m": [
+    -0.009069109498998354,
+    0.03609322696639091,
+    -0.0008449635729646497
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "cluster_id": 0,
+   "roughness": 1.0,
+   "dwell_weight": 1.0
+  },
+  {
+   "order": 14,
+   "position_m": [
+    -0.014069010946164978,
+    0.036061833995504174,
+    6.32433344580838e-05
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "cluster_id": 0,
+   "roughness": 1.0,
+   "dwell_weight": 1.0
+  },
+  {
+   "order": 15,
+   "position_m": [
+    0.005930199401391659,
+    0.046187600505739834,
+    -0.005963177403254135
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "cluster_id": 0,
+   "roughness": 1.0,
+   "dwell_weight": 1.0
+  },
+  {
+   "order": 16,
+   "position_m": [
+    0.010930100848558286,
+    0.04621899347662658,
+    -0.009104356043591715
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "cluster_id": 0,
+   "roughness": 1.0,
+   "dwell_weight": 1.0
+  },
+  {
+   "order": 17,
+   "position_m": [
+    0.015930002295724912,
+    0.046250386447513316,
+    -0.01120757243980692
+   ],
+   "normal": [
+    0.22324799737431894,
+    0.296561045881074,
+    0.9285536482800979
+   ],
+   "cluster_id": 0,
+   "roughness": 1.0,
+   "dwell_weight": 1.0
+  },
+  {
+   "order": 18,
+   "position_m": [
+    0.020929903742891533,
+    0.04628177941840006,
+    -0.010523360472748038
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "cluster_id": 0,
+   "roughness": 1.0,
+   "dwell_weight": 1.0
+  },
+  {
+   "order": 19,
+   "position_m": [
+    0.02592980519005816,
+    0.0463131723892868,
+    -0.010631585989582882
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "cluster_id": 0,
+   "roughness": 1.0,
+   "dwell_weight": 1.0
+  },
+  {
+   "order": 20,
+   "position_m": [
+    0.030929706637224788,
+    0.046344565360173534,
+    -0.0024111789234542093
+   ],
+   "normal": [
+    -0.5396701191061009,
+    -0.583565768614339,
+    0.606800754981042
+   ],
+   "cluster_id": 0,
+   "roughness": 1.0,
+   "dwell_weight": 1.0
+  }
+ ]
+}

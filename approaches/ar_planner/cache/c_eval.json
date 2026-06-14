@@ -1,0 +1,334 @@
+{
+ "coverage": {
+  "pass_00": {
+   "n_cells": 44,
+   "area_cm2": 11.0,
+   "n_waypoints": 29,
+   "n_clusters": 1,
+   "path_len_cm": 19.551370116948853,
+   "cov_at_10mm": 1.0,
+   "z_band_mm": 6.287356237325963,
+   "contract_violations": [],
+   "pass": true
+  },
+  "pass_01": {
+   "n_cells": 26,
+   "area_cm2": 6.5,
+   "n_waypoints": 18,
+   "n_clusters": 1,
+   "path_len_cm": 8.69852523043181,
+   "cov_at_10mm": 1.0,
+   "z_band_mm": 12.085388827372968,
+   "contract_violations": [],
+   "pass": true
+  },
+  "pass_02": {
+   "n_cells": 41,
+   "area_cm2": 10.25,
+   "n_waypoints": 27,
+   "n_clusters": 1,
+   "path_len_cm": 14.612796299891606,
+   "cov_at_10mm": 1.0,
+   "z_band_mm": 9.904632502601146,
+   "contract_violations": [],
+   "pass": true
+  },
+  "pass_03": {
+   "n_cells": 33,
+   "area_cm2": 8.25,
+   "n_waypoints": 24,
+   "n_clusters": 1,
+   "path_len_cm": 12.357895030330493,
+   "cov_at_10mm": 1.0,
+   "z_band_mm": 4.202071021606473,
+   "contract_violations": [],
+   "pass": true
+  },
+  "pass_04": {
+   "n_cells": 44,
+   "area_cm2": 11.0,
+   "n_waypoints": 31,
+   "n_clusters": 1,
+   "path_len_cm": 40.02294238290163,
+   "cov_at_10mm": 1.0,
+   "z_band_mm": 7.357621311294617,
+   "contract_violations": [],
+   "pass": true
+  },
+  "pass_05": {
+   "n_cells": 7,
+   "area_cm2": 1.75,
+   "n_waypoints": 5,
+   "n_clusters": 1,
+   "path_len_cm": 2.000171866895336,
+   "cov_at_10mm": 1.0,
+   "z_band_mm": 2.5,
+   "contract_violations": [],
+   "pass": true
+  },
+  "pass_06": {
+   "n_cells": 47,
+   "area_cm2": 11.75,
+   "n_waypoints": 29,
+   "n_clusters": 1,
+   "path_len_cm": 26.872083966294184,
+   "cov_at_10mm": 1.0,
+   "z_band_mm": 9.875300979518862,
+   "contract_violations": [],
+   "pass": true
+  },
+  "pass_07": {
+   "n_cells": 29,
+   "area_cm2": 7.25,
+   "n_waypoints": 21,
+   "n_clusters": 1,
+   "path_len_cm": 19.8290948755223,
+   "cov_at_10mm": 1.0,
+   "z_band_mm": 8.083532913485021,
+   "contract_violations": [],
+   "pass": true
+  },
+  "pass_08": {
+   "n_cells": 36,
+   "area_cm2": 9.0,
+   "n_waypoints": 20,
+   "n_clusters": 1,
+   "path_len_cm": 26.394235580648207,
+   "cov_at_10mm": 1.0,
+   "z_band_mm": 9.314150668521387,
+   "contract_violations": [],
+   "pass": true
+  },
+  "pass_09": {
+   "n_cells": 40,
+   "area_cm2": 10.0,
+   "n_waypoints": 28,
+   "n_clusters": 1,
+   "path_len_cm": 37.126098600929446,
+   "cov_at_10mm": 1.0,
+   "z_band_mm": 8.9657390426474,
+   "contract_violations": [],
+   "pass": true
+  },
+  "pass_10": {
+   "n_cells": 31,
+   "area_cm2": 7.75,
+   "n_waypoints": 19,
+   "n_clusters": 1,
+   "path_len_cm": 15.495646977337064,
+   "cov_at_10mm": 1.0,
+   "z_band_mm": 8.273071859263359,
+   "contract_violations": [],
+   "pass": true
+  },
+  "pass_11": {
+   "n_cells": 19,
+   "area_cm2": 4.75,
+   "n_waypoints": 16,
+   "n_clusters": 1,
+   "path_len_cm": 10.760503000322636,
+   "cov_at_10mm": 1.0,
+   "z_band_mm": 7.066011670472922,
+   "contract_violations": [],
+   "pass": true
+  }
+ },
+ "coverage_all_pass": true,
+ "termination": {
+  "mode": "audio_threshold",
+  "audio_source": "canonical_schema:03c_audio_progress.json",
+  "drive_conditioned": true,
+  "signal_name": "audio_1_10kHz_driveconditioned_resid_logpower",
+  "lower_is_smoother": true,
+  "per_pass_signal": {
+   "pass_00": 2.2935641247023018,
+   "pass_01": 1.1875609733198145,
+   "pass_02": 0.5784480924271449,
+   "pass_03": 0.006471256631554567,
+   "pass_04": -1.360053710314446,
+   "pass_05": -2.5299957237309734,
+   "pass_06": 0.06889116559460806,
+   "pass_07": -0.5815717028152942,
+   "pass_08": -1.507865474236239,
+   "pass_09": -1.5079663039616085,
+   "pass_10": -0.22263873917006194,
+   "pass_11": -1.1863123521924832
+  },
+  "n_chunks": {
+   "pass_00": 666,
+   "pass_01": 148,
+   "pass_02": 561,
+   "pass_03": 412,
+   "pass_04": 609,
+   "pass_05": 94,
+   "pass_06": 780,
+   "pass_07": 316,
+   "pass_08": 236,
+   "pass_09": 423,
+   "pass_10": 199,
+   "pass_11": 211
+  },
+  "gate_excluded_passes": [
+   "pass_05"
+  ],
+  "gate_min_chunks": 109.2,
+  "trend_corr_with_pass": -0.6423585818599493,
+  "tau": -0.9723057984413845,
+  "n_calib_smooth": 3,
+  "first_trigger_pass_index": 4,
+  "sustained_trigger_pass_index": 11,
+  "note": "03c Part A verdict=GREEN; drive-conditioned 1-10 kHz residual (pooled 4655-chunk model), trend -0.64, perm p 0.023. Global per-pass scalar; Part B = no per-patch audio label.",
+  "raw_signal": {
+   "pass_00": 68165.81875247747,
+   "pass_01": 33193.67809001611,
+   "pass_02": 48537.21879594409,
+   "pass_03": 50716.62234464186,
+   "pass_04": 321.36309829693573,
+   "pass_05": 189.54267687101841,
+   "pass_06": 395.4261876643245,
+   "pass_07": 11509.121883047646,
+   "pass_08": 497.3936625036099,
+   "pass_09": 565.942525150458,
+   "pass_10": 26919.300531820016,
+   "pass_11": 625.7028415177474
+  }
+ },
+ "termination_sensitivity": {
+  "signal": [
+   2.2935641247023018,
+   1.1875609733198145,
+   0.5784480924271449,
+   0.006471256631554567,
+   -1.360053710314446,
+   -2.5299957237309734,
+   0.06889116559460806,
+   -0.5815717028152942,
+   -1.507865474236239,
+   -1.5079663039616085,
+   -0.22263873917006194,
+   -1.1863123521924832
+  ],
+  "valid": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   false,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true
+  ],
+  "usable": true,
+  "sweep": [
+   {
+    "tau": -2.5299957237309734,
+    "first_trigger": null,
+    "sustained_trigger": null
+   },
+   {
+    "tau": -2.2888177313093094,
+    "first_trigger": null,
+    "sustained_trigger": null
+   },
+   {
+    "tau": -2.047639738887646,
+    "first_trigger": null,
+    "sustained_trigger": null
+   },
+   {
+    "tau": -1.806461746465982,
+    "first_trigger": null,
+    "sustained_trigger": null
+   },
+   {
+    "tau": -1.5652837540443183,
+    "first_trigger": null,
+    "sustained_trigger": null
+   },
+   {
+    "tau": -1.3241057616226546,
+    "first_trigger": 4,
+    "sustained_trigger": null
+   },
+   {
+    "tau": -1.0829277692009907,
+    "first_trigger": 4,
+    "sustained_trigger": 11
+   },
+   {
+    "tau": -0.8417497767793269,
+    "first_trigger": 4,
+    "sustained_trigger": 11
+   },
+   {
+    "tau": -0.6005717843576632,
+    "first_trigger": 4,
+    "sustained_trigger": 11
+   },
+   {
+    "tau": -0.3593937919359993,
+    "first_trigger": 4,
+    "sustained_trigger": 11
+   },
+   {
+    "tau": -0.1182157995143358,
+    "first_trigger": 4,
+    "sustained_trigger": 7
+   },
+   {
+    "tau": 0.12296219290732813,
+    "first_trigger": 3,
+    "sustained_trigger": 3
+   },
+   {
+    "tau": 0.36414018532899206,
+    "first_trigger": 3,
+    "sustained_trigger": 3
+   },
+   {
+    "tau": 0.6053181777506556,
+    "first_trigger": 2,
+    "sustained_trigger": 2
+   },
+   {
+    "tau": 0.8464961701723195,
+    "first_trigger": 2,
+    "sustained_trigger": 2
+   },
+   {
+    "tau": 1.087674162593983,
+    "first_trigger": 2,
+    "sustained_trigger": 2
+   },
+   {
+    "tau": 1.328852155015647,
+    "first_trigger": 1,
+    "sustained_trigger": 1
+   },
+   {
+    "tau": 1.5700301474373113,
+    "first_trigger": 1,
+    "sustained_trigger": 1
+   },
+   {
+    "tau": 1.8112081398589748,
+    "first_trigger": 1,
+    "sustained_trigger": 1
+   },
+   {
+    "tau": 2.0523861322806383,
+    "first_trigger": 1,
+    "sustained_trigger": 1
+   },
+   {
+    "tau": 2.2935641247023018,
+    "first_trigger": 0,
+    "sustained_trigger": 0
+   }
+  ]
+ }
+}
