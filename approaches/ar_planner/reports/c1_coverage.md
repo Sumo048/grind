@@ -72,3 +72,19 @@ is a single contiguous cluster, so one boustrophedon sweep + degenerate TSP
 covers it. pass_05 is a near-aborted pass (7 contact segments) — a genuinely
 tiny extent, covered correctly. Plans: `outputs/waypoints_pass_<i>.json`,
 schema 1.0, `approach: ar_planner`.
+
+## Visualizations (`scripts/viz_coverage.py`, reads artifacts only)
+
+1. **Metric overlays** — object/TCP (u,v) frame, fully real:
+   `reports/coverage_overlays/pass_<i>.png` (TCP cloud, extent mask, clusters,
+   boustrophedon+TSP path with start/numbers, dwell-weighted waypoints),
+   `coverage_overlays/all_passes_grid.png`, `coverage_summary.png`
+   (coverage % + waypoint/area vs pass).
+2. **Illustrative image overlays** — `coverage_overlays/image_pass_{08,10,11}.png`:
+   the plan drawn on the representative color frame, anchored to the visible
+   grind scar by a **manual 2D similarity** (scar tips picked by eye; object
+   extent mapped onto them). **Not metric** — no camera extrinsics exist
+   (shared_issues #4; thermal_extrinsics/reports/p3_validation_negative.md);
+   no homography/PnP is computed or implied. The caption states this on every
+   figure. Shown only for the 3 late passes whose plate scar is clearly
+   visible.
