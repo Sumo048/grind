@@ -9,12 +9,14 @@
   5. waypoints (dots) sized/coloured by dwell weight
   + 3x4 grid of all 12, + coverage%/waypoint-count-vs-pass summary panel.
 
-(2) ILLUSTRATIVE image overlay — clearly labelled NON-metric. For a few late
-  passes with a usable /cam_watch/color frame, the planner waypoints are
-  anchored to the visible grind scar by a MANUAL 2D similarity (scar extent
-  picked by eye in the image, object-frame extent mapped onto it). This is NOT
-  a homography/PnP and implies no camera calibration (none exists:
-  shared_issues #4, thermal_extrinsics/reports/p3_validation_negative.md).
+(2) ILLUSTRATIVE image overlay — clearly labelled NON-metric and QUALITATIVE.
+  For a few late passes with a usable /cam_watch/color frame, shade the
+  approximate seam region the planner services over the visible grind scar.
+  No waypoints are projected: without camera extrinsics, waypoint-level image
+  placement is unachievable, so none is implied (no homography/PnP). Caption:
+  "planner covers this region (illustrative, non-metric)". No camera
+  calibration exists: shared_issues #4,
+  thermal_extrinsics/reports/p3_validation_negative.md.
 
 No new planning logic: extent via `planner.occupied_cells`, plans from
 `outputs/waypoints_pass_<i>.json`, stats from `cache/c_eval.json`.
@@ -210,14 +212,6 @@ def summary_fig(stats):
 
 
 # ----------------------------------------- (2) illustrative image overlays
-def _extent_endpoints_m(cells):
-    """The occupied-extent's two principal-axis tips (object metres)."""
-    c = cells.mean(0)
-    _, _, Vt = np.linalg.svd(cells - c)
-    t = (cells - c) @ Vt[0]
-    return cells[int(t.argmin())], cells[int(t.argmax())]
-
-
 def _last_color_frame(pass_id):
     import zarr
     from grind.io_mcap import read_images
@@ -229,55 +223,48 @@ def _last_color_frame(pass_id):
 
 
 def image_overlays():
-    """Anchor the planner waypoints to the visible grind scar via a MANUAL 2D
-    similarity (no homography/PnP, no implied calibration)."""
-    import cv2
+    """QUALITATIVE illustrative overlay: shade the approximate seam region the
+    planner covers on the color frame. No waypoint projection — without camera
+    extrinsics, waypoint-level image placement is not achievable, so none is
+    implied. The shaded region is a translucent band over the manually-picked
+    scar extent only."""
+    from matplotlib.patches import Polygon
     OVR.mkdir(parents=True, exist_ok=True)
     done = []
-    for idx, ((a, b)) in MANUAL_SCAR_PX.items():
+    for idx, (a, b) in MANUAL_SCAR_PX.items():
         p = f"pass_{idx:02d}"
         rgb = _last_color_frame(p)
         if rgb is None:
             print(f"  {p}: no color frame, skipped")
             continue
-        pc = cloud.load_pass(p, ZARR)
-        cells, _ = occupied_cells(pc.pts_obj)
-        e0, e1 = _extent_endpoints_m(cells)
+        a, b = np.array(a, float), np.array(b, float)
+        d = b - a
+        n = np.array([-d[1], d[0]])
+        n = n / (np.hypot(*n) + 1e-9)
+        hw = 26.0   # px, purely a drawing width — NOT a measurement
+        quad = np.array([a + n * hw, b + n * hw, b - n * hw, a - n * hw])
         doc = json.loads((OUT / f"waypoints_{p}.json").read_text())
-        wp = np.array([w["position_m"][:2] for w in doc["waypoints"]])
-        # MANUAL 2-point similarity: object extent tips -> picked scar tips.
-        src = np.array([e0[:2], e1[:2]], np.float64) * MM
-        dst = np.array([a, b], np.float64)
-        M, _ = cv2.estimateAffinePartial2D(src.reshape(-1, 1, 2),
-                                           dst.reshape(-1, 1, 2), method=cv2.LMEDS)
-        proj = cv2.transform((wp[None] * MM).astype(np.float64), M)[0]
-        cproj = cv2.transform((cells[None, :, :2] * MM).astype(np.float64), M)[0]
 
-        fig, ax = plt.subplots(figsize=(9, 5.2))
+        fig, ax = plt.subplots(figsize=(9, 5.4))
         ax.imshow(rgb)
-        ax.scatter(cproj[:, 0], cproj[:, 1], s=10, c="#7fd0ff", alpha=0.5,
-                   lw=0, label="occupied extent (anchored)")
-        ax.plot(proj[:, 0], proj[:, 1], "-", lw=1.4, c="orange",
-                label="boustrophedon path")
-        ax.scatter(proj[:, 0], proj[:, 1], s=12, c="yellow", edgecolors="k",
-                   lw=0.3, label="waypoints")
-        ax.scatter(*proj[0], marker="^", s=120, facecolor="lime",
-                   edgecolor="k", zorder=6, label="start")
-        ax.scatter([a[0], b[0]], [a[1], b[1]], marker="x", s=90, c="red",
-                   lw=2, zorder=6, label="manually-picked scar tips")
+        ax.add_patch(Polygon(quad, closed=True, facecolor="orange",
+                             alpha=0.33, edgecolor="orange", lw=1.5,
+                             label="planner covers this region"))
         ax.set_xlim(440, 820); ax.set_ylim(600, 360)
-        ax.set_title(f"{p}: planner waypoints on color frame "
-                     f"({doc['stats']['n_waypoints']} wp) — ILLUSTRATIVE",
-                     fontsize=10)
-        ax.legend(fontsize=7, loc="lower right", framealpha=0.9)
+        ax.set_title(f"{p}: region the full-coverage plan services "
+                     f"({doc['stats']['n_waypoints']} wp) — ILLUSTRATIVE, "
+                     "non-metric", fontsize=10)
+        ax.legend(fontsize=8, loc="lower right", framealpha=0.9)
         ax.axis("off")
-        fig.text(0.5, 0.012, IMG_CAVEAT, ha="center", fontsize=7,
-                 color="darkred", wrap=True)
+        fig.text(0.5, 0.012,
+                 "planner covers this region (illustrative, non-metric) — "
+                 + IMG_CAVEAT, ha="center", fontsize=7, color="darkred",
+                 wrap=True)
         fig.tight_layout(rect=(0, 0.05, 1, 1))
         fig.savefig(OVR / f"image_{p}.png", dpi=DPI)
         plt.close(fig)
         done.append(p)
-    print(f"wrote {len(done)} illustrative image overlays: {done}")
+    print(f"wrote {len(done)} qualitative image overlays: {done}")
 
 
 def main():

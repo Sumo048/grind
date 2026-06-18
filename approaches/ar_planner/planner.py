@@ -19,19 +19,23 @@ builds what the data supports today:
                   back to an operator pass-count if the shared layer's
                   drive-conditioning check (reports/03c Part A) comes back RED.
 
-Object extent (`occupied_cells`): occupancy grid of the pass's contact cloud +
-morphological closing + largest connected component, restricted to a per-pass
-**adaptive canonical-plane z-band** (median ± max(2.5 mm, 1.5·robust σ)). The
-band is per-pass because the contact sits at a different height each pass
-(median z ranges -3 to +13 mm across the 12 — re-fixturing / unmeasured TCP
-offset; reports/03 note 4) and spans a different thickness (robust σ 0-6 mm).
-The band cuts off-surface transient excursions (the tool climbing the
-fixturing clamps to z≈+10 mm) while staying proportional to each pass's real
-contact spread; the largest connected component drops disconnected off-plate
-moves. Documented limitation: without registered vision the extent is only the
-*contacted* region and may still include sustained off-object contact on
-passes whose contact genuinely spans a wide z-range (logged in
-reports/shared_layer_issues.md).
+Object extent (`occupied_cells`): a SEAM BAND. (1) per-pass **adaptive
+canonical-plane z-band** (median ± max(2.5 mm, 1.5·robust σ)) — per-pass
+because contact sits at a different height each pass (median z -3..+13 mm —
+re-fixturing / unmeasured TCP offset; reports/03 note 4) and a different
+thickness (robust σ 0-6 mm); cuts off-surface transients (tool climbing the
+clamps to z≈+10 mm). (2) occupancy grid + closing + largest connected
+component → the contacted **core** (disconnected off-plate moves dropped).
+(3) isotropically **dilate the core to the contact width** (disk radius
+SEAM_DILATE_M=10 mm, [INFERRED] lane-pitch proxy). The dilation is
+shape-following, NOT a single-PCA-axis band, because several passes' contact
+paths bend ~90° (L-shaped) — a straight band there covers the untouched corner
+and self-crosses; the dilated band gives parallel boustrophedon lanes instead.
+Documented limitations (reports/shared_layer_issues.md): without registered
+vision the extent is only the contacted+dilated region; and the per-pass bands
+do NOT align across passes (centroid spans ~175 mm, two ~perpendicular seam
+orientations) — re-fixturing is XY+rotation, not just the z-shift, and/or the
+operator cross-hatched. See reports/c1_coverage.md.
 
 Coverage geometry is the FROZEN approaches/geometric/pipeline/{segment,
 coverage,waypoints} (cluster -> boustrophedon -> greedy TSP -> CONTRACT.md
@@ -78,6 +82,11 @@ PASSES = tuple(f"pass_{i:02d}" for i in range(12))
 
 # ---- extent constants (provenance in reports/c1_coverage.md) ---------------
 OCC_CELL = 0.005        # m, occupancy cell = half the 10 mm lane pitch
+LANE_PITCH = 0.010      # m, boustrophedon lane spacing = [INFERRED] grinder
+                        # contact-width proxy (disc width not measurable here)
+SEAM_DILATE_M = 0.010   # m, isotropic dilation radius of the contacted core =
+                        # [INFERRED] contact half-reach (lane-pitch proxy);
+                        # band width ~ 2*this + core thickness
 CLOSE_CELLS = 5         # closing structure (cells): fills gaps <= 2 cells (lane pitch)
 ZBAND_FLOOR = 0.0025    # m, min half-band (degenerate near-flat passes)
 ZBAND_K = 1.5           # x robust sigma; adaptive half-band = max(floor, k*sigma)
@@ -102,10 +111,10 @@ GATE_CHUNKS_FRAC = 0.3
 
 
 # ---------------------------------------------------------------- extent mask
-def occupied_cells(pts_obj: np.ndarray) -> tuple[np.ndarray, dict]:
-    """Workpiece-extent cells (object metres, 2-D centres) + provenance dict.
-    Adaptive canonical-plane z-band -> occupancy grid -> closing -> largest
-    connected component. See module docstring."""
+def _core_cells(pts_obj: np.ndarray):
+    """Adaptive canonical-plane z-band -> occupancy grid -> closing -> largest
+    connected component. Returns (core_cell_centres_uv, info) — the contacted
+    region with disconnected transit (off-plate moves) removed."""
     z = pts_obj[:, 2]
     med = float(np.median(z))
     rsig = float(np.median(np.abs(z - med)) * 1.4826)
@@ -122,9 +131,55 @@ def occupied_cells(pts_obj: np.ndarray) -> tuple[np.ndarray, dict]:
     if n > 1:
         sizes = ndimage.sum(np.ones_like(lab), lab, index=range(1, n + 1))
         closed = lab == (1 + int(np.argmax(sizes)))
-    cells = lo + (np.argwhere(closed) + 0.5) * OCC_CELL
-    info = {"z_band_m": band, "z_median_m": med, "z_robust_sigma_m": rsig,
-            "n_onplane_pts": int(onplane.sum()), "n_cells": int(len(cells))}
+    core = lo + (np.argwhere(closed) + 0.5) * OCC_CELL
+    return core, {"z_band_m": band, "z_median_m": med,
+                  "z_robust_sigma_m": rsig, "n_onplane_pts": int(onplane.sum())}
+
+
+def occupied_cells(pts_obj: np.ndarray) -> tuple[np.ndarray, dict]:
+    """Workpiece extent as a SEAM BAND (object metres, 2-D cell centres) + info.
+
+    The contact cloud is a 1-D TCP lane bundle, so the raw connected-component
+    is a thin, sometimes self-crossing strip — not the broad seam band the tool
+    actually services. So DILATE the contacted centreline to the grinder
+    contact width: morphologically grow the z-band-gated contacted core by a
+    disk of radius `SEAM_DILATE_M`. Intent is "centreline dilated perpendicular
+    to the seam to contact width", but the dilation is **isotropic (shape-
+    following), not along a single PCA axis** — several passes' contact paths
+    bend ~90° (L-shaped), which a straight PCA band misrepresents (it would
+    cover untouched corner area). Contact width is not separately measurable
+    here, so the dilation radius is the [INFERRED] lane-pitch proxy.
+
+    info carries the seam descriptors (PCA centroid/angle/length of the core,
+    band width) for the cross-pass stability check (reports/c1_coverage.md);
+    the angle is unreliable for the bent passes (low PCA aspect) and that is
+    reported, not hidden.
+    """
+    core, info = _core_cells(pts_obj)
+    lo = core.min(axis=0) - (SEAM_DILATE_M + OCC_CELL)
+    ij = np.rint((core - lo) / OCC_CELL).astype(np.int64)
+    R = int(round(SEAM_DILATE_M / OCC_CELL))
+    grid = np.zeros(ij.max(axis=0) + 1 + R, dtype=bool)
+    grid[ij[:, 0], ij[:, 1]] = True
+    yy, xx = np.ogrid[-R:R + 1, -R:R + 1]
+    disk = (yy ** 2 + xx ** 2) <= R ** 2
+    band = ndimage.binary_dilation(grid, structure=disk)
+    cells = lo + (np.argwhere(band) + 0.5) * OCC_CELL
+
+    c0 = core.mean(axis=0)
+    _, S, Vt = np.linalg.svd(core - c0, full_matrices=False)
+    maj = Vt[0]
+    a = (core - c0) @ maj
+    ang = float((np.degrees(np.arctan2(maj[1], maj[0])) + 90) % 180 - 90)
+    aspect = float(S[0] / S[1]) if S[1] > 0 else float("inf")
+    info.update({
+        "n_core_cells": int(len(core)), "n_cells": int(len(cells)),
+        "seam_centroid_uv_m": [float(c0[0]), float(c0[1])],
+        "seam_angle_deg": ang, "pca_aspect": aspect,
+        "seam_angle_reliable": bool(aspect >= 4.0),   # straight-ish core
+        "band_length_m": float(a.max() - a.min()),
+        "band_width_m": float(2 * SEAM_DILATE_M),
+        "dilate_radius_m": SEAM_DILATE_M})
     return cells, info
 
 
