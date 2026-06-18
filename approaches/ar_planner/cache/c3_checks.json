@@ -1,0 +1,143 @@
+{
+ "check1_containment": {
+  "pass_00": {
+   "full_pct": 58.0,
+   "onplane_pct": 93.0,
+   "core_pct": 100.0
+  },
+  "pass_01": {
+   "full_pct": 48.8,
+   "onplane_pct": 54.3,
+   "core_pct": 100.0
+  },
+  "pass_02": {
+   "full_pct": 65.7,
+   "onplane_pct": 75.4,
+   "core_pct": 100.0
+  },
+  "pass_03": {
+   "full_pct": 61.1,
+   "onplane_pct": 97.2,
+   "core_pct": 100.0
+  },
+  "pass_04": {
+   "full_pct": 36.9,
+   "onplane_pct": 43.2,
+   "core_pct": 100.0
+  },
+  "pass_05": {
+   "full_pct": 94.4,
+   "onplane_pct": 94.4,
+   "core_pct": 100.0
+  },
+  "pass_06": {
+   "full_pct": 41.2,
+   "onplane_pct": 52.8,
+   "core_pct": 100.0
+  },
+  "pass_07": {
+   "full_pct": 68.0,
+   "onplane_pct": 76.2,
+   "core_pct": 100.0
+  },
+  "pass_08": {
+   "full_pct": 35.4,
+   "onplane_pct": 41.0,
+   "core_pct": 100.0
+  },
+  "pass_09": {
+   "full_pct": 15.9,
+   "onplane_pct": 17.4,
+   "core_pct": 100.0
+  },
+  "pass_10": {
+   "full_pct": 13.9,
+   "onplane_pct": 14.5,
+   "core_pct": 100.0
+  },
+  "pass_11": {
+   "full_pct": 54.7,
+   "onplane_pct": 50.9,
+   "core_pct": 100.0
+  }
+ },
+ "check2_orientation": {
+  "per_pass": {
+   "pass_00": {
+    "base_axis_vs_pass0_deg": 0.0,
+    "object_angle_deg": 26.5,
+    "object_pca_aspect": 15.8,
+    "object_angle_reliable": true
+   },
+   "pass_01": {
+    "base_axis_vs_pass0_deg": 17.3,
+    "object_angle_deg": 27.8,
+    "object_pca_aspect": 13.4,
+    "object_angle_reliable": true
+   },
+   "pass_02": {
+    "base_axis_vs_pass0_deg": 7.1,
+    "object_angle_deg": 26.8,
+    "object_pca_aspect": 15.7,
+    "object_angle_reliable": true
+   },
+   "pass_03": {
+    "base_axis_vs_pass0_deg": 18.6,
+    "object_angle_deg": 28.7,
+    "object_pca_aspect": 18.2,
+    "object_angle_reliable": true
+   },
+   "pass_04": {
+    "base_axis_vs_pass0_deg": 7.3,
+    "object_angle_deg": 37.3,
+    "object_pca_aspect": 4.8,
+    "object_angle_reliable": true
+   },
+   "pass_05": {
+    "base_axis_vs_pass0_deg": 75.2,
+    "object_angle_deg": -66.0,
+    "object_pca_aspect": 4.1,
+    "object_angle_reliable": true
+   },
+   "pass_06": {
+    "base_axis_vs_pass0_deg": 3.5,
+    "object_angle_deg": 31.4,
+    "object_pca_aspect": 9.3,
+    "object_angle_reliable": true
+   },
+   "pass_07": {
+    "base_axis_vs_pass0_deg": 3.7,
+    "object_angle_deg": 0.4,
+    "object_pca_aspect": 3.2,
+    "object_angle_reliable": false
+   },
+   "pass_08": {
+    "base_axis_vs_pass0_deg": 6.1,
+    "object_angle_deg": 65.3,
+    "object_pca_aspect": 1.8,
+    "object_angle_reliable": false
+   },
+   "pass_09": {
+    "base_axis_vs_pass0_deg": 8.3,
+    "object_angle_deg": -45.7,
+    "object_pca_aspect": 3.5,
+    "object_angle_reliable": false
+   },
+   "pass_10": {
+    "base_axis_vs_pass0_deg": 19.6,
+    "object_angle_deg": -57.0,
+    "object_pca_aspect": 4.6,
+    "object_angle_reliable": true
+   },
+   "pass_11": {
+    "base_axis_vs_pass0_deg": 26.9,
+    "object_angle_deg": -51.3,
+    "object_pca_aspect": 3.5,
+    "object_angle_reliable": false
+   }
+  },
+  "base_centroid_3d_range_mm": 187.0,
+  "base_axis_vs_pass0_std_excl_pass05_deg": 8.1,
+  "base_axis_vs_pass0_max_excl_pass05_deg": 26.9
+ }
+}

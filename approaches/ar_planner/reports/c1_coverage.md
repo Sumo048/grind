@@ -78,27 +78,28 @@ scatter alone.
 
 (\* PCA aspect < 4 — bent/blob core, the single seam angle is unreliable there.)
 
-The per-pass band is clean, but the descriptors do **not** stabilise across
-passes (object/canonical frame):
-- **Centroid** spans u ∈ [−111, +17] mm, v ∈ [−59, +35] mm — a ~175 mm range,
-  far more than the table's 25 mm hole pitch.
-- **Seam angle** falls in two near-perpendicular clusters: passes 0–4,6 ≈
-  +26…+37°, passes 5,8–11 ≈ −46…−66°.
-- **Length** 22–148 mm, area 9–41 cm² — the worked region size varies 4×.
+The per-pass band is clean. Cross-pass: **location varies, orientation does
+not** (object-frame check details + correction in `c3_objframe_checks.md`):
+- **Centroid** spans ~175 mm (object frame; ~187 mm in raw base 3D) — far more
+  than the table's 25 mm hole pitch. This translation is **real** (transform-
+  invariant): the dense contact region sits in different places across passes
+  (re-fixturing translation and/or the largest-component picking different
+  dense sub-regions on the fragmented passes).
+- **Seam orientation is ~stable, NOT split.** The object-frame angle column
+  below shows two apparent clusters (+26…+37° vs −46…−66°), but `c3` shows that
+  is an **ill-conditioned 2D-PCA artifact** on the low-aspect (blob) passes:
+  in raw robot-base 3D coords every pass's seam axis is within 27° of pass-0
+  (std 8°, excl. near-aborted pass_05). High-aspect passes agree to 1.8°. The
+  `seam_angle_reliable` flag (\* in the table) marks the unreliable ones; do
+  not read the −50° group as a real rotation.
+- **Length** 22–148 mm, area 9–41 cm² — worked-region size varies ~4×.
 
-This is **not** a remaining mask quirk — each band faithfully follows that
-pass's contact. It means the assumption "the human services the same region
-every pass, modulo a z-shift" does **not** hold here: the contact regions sit
-at different (u,v) and in two roughly perpendicular orientations. Two
-non-exclusive causes, neither resolvable in this data: (i) **re-fixturing is
-more than a z-shift** — it translates and rotates the plate in the canonical
-(pass-0) frame (extends shared_issues #6, which noted only the z component);
-(ii) the operator **alternated stroke direction** (cross-hatch) and worked
-different sub-regions across passes. Without a cross-pass workpiece
-registration (none exists — shared_issues #4) the two cannot be separated, and
-extents cannot be compared in a common workpiece frame. **What is sound: each
-pass's plan covers that pass's contacted seam band at 100 %** (next section);
-what replay cannot give is a stable, cross-pass-aligned object extent.
+So: each band faithfully follows its pass's contact (Check 1: 100% core
+containment, no dilation bug); seam direction is consistent across passes; only
+the worked *location/size* varies. Without a cross-pass workpiece registration
+(shared_issues #4) extents still cannot be placed in one common frame, but the
+masks are not direction-flipped by our transform. **Each pass's plan covers
+that pass's contacted seam band at 100 %** (next section).
 
 ## Results — coverage sanity (≥95% of band cells within the 10 mm lane pitch)
 

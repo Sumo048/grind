@@ -74,18 +74,21 @@ Shared layer is frozen; nothing here was edited — log only.
    cross-pass-comparable heights needs the measured TCP offset AND a
    re-fixturing check, neither available in this data layer.
 
-   **Update (2026-06-15): re-fixturing is XY + rotation, not just the z-shift.**
-   Building a per-pass seam-band extent (ar_planner `occupied_cells`) and
-   comparing its descriptors across the 12 passes: the contacted-region
-   centroid spans ~175 mm in (u,v) (u ∈ [−111, +17], v ∈ [−59, +35]) and the
-   seam orientation falls in two **near-perpendicular** clusters (passes 0–4,6
-   ≈ +26…+37°; passes 5,8–11 ≈ −46…−66°). So the plate's pose in the canonical
-   (pass-0) frame changes in translation AND orientation between sessions
-   (and/or the operator cross-hatched stroke direction). No cross-pass
-   workpiece registration exists (issue 4) to separate the two. Consequence
-   for any consumer: per-pass contact geometry is sound, but extents/labels
-   are **not comparable in a common workpiece frame** across passes without a
-   measured per-pass plate pose.
+   **Update (2026-06-15): cross-pass contact LOCATION varies ~190 mm;
+   orientation is stable (earlier "rotation" claim retracted).** Building a
+   per-pass seam-band extent (ar_planner `occupied_cells`) and checking it in
+   raw robot-base coords (ar_planner reports/c3_objframe_checks.md): the
+   contacted-region centroid spans ≈187 mm in 3D base coords (transform-
+   invariant, so real) — the dense contact sits in different places across
+   passes (re-fixturing translation and/or different worked sub-regions). But
+   the seam **orientation is consistent**: every pass's contact major axis is
+   within 27° of pass-0 (std 8°) in raw base coords, excluding the near-aborted
+   pass_05. An object-frame "two ~perpendicular angle clusters" appearance was
+   an **ill-conditioned 2D-PCA artifact on low-aspect/blob passes**, not a real
+   rotation and not introduced by the (single, fixed) canonical transform.
+   Consequence: per-pass contact geometry is sound, but extents/labels are
+   **not comparable in a common workpiece frame** across passes (translation
+   varies) without a measured per-pass plate pose.
 
 7. **pass_05 is a near-aborted pass (data-quality outlier).** 7 contact
    segments and ~93 contact audio chunks vs 200–770 for other passes; its

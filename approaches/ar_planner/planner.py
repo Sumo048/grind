@@ -31,11 +31,13 @@ SEAM_DILATE_M=10 mm, [INFERRED] lane-pitch proxy). The dilation is
 shape-following, NOT a single-PCA-axis band, because several passes' contact
 paths bend ~90° (L-shaped) — a straight band there covers the untouched corner
 and self-crosses; the dilated band gives parallel boustrophedon lanes instead.
-Documented limitations (reports/shared_layer_issues.md): without registered
-vision the extent is only the contacted+dilated region; and the per-pass bands
-do NOT align across passes (centroid spans ~175 mm, two ~perpendicular seam
-orientations) — re-fixturing is XY+rotation, not just the z-shift, and/or the
-operator cross-hatched. See reports/c1_coverage.md.
+Documented limitations: without registered vision the extent is only the
+contacted+dilated region; and the per-pass bands do NOT align in LOCATION
+across passes (centroid spans ~187 mm in raw base coords — real re-fixturing
+translation / different worked sub-regions). Seam ORIENTATION is stable across
+passes (~8° scatter in base coords); an object-frame perpendicular-cluster
+appearance is a 2D-PCA artifact on low-aspect passes, not a real rotation
+(reports/c3_objframe_checks.md). Core containment is 100% (no dilation bug).
 
 Coverage geometry is the FROZEN approaches/geometric/pipeline/{segment,
 coverage,waypoints} (cluster -> boustrophedon -> greedy TSP -> CONTRACT.md
