@@ -1,0 +1,64 @@
+{
+ "K": [
+  [
+   645.881,
+   0.0,
+   640.348
+  ],
+  [
+   0.0,
+   645.368,
+   354.805
+  ],
+  [
+   0.0,
+   0.0,
+   1.0
+  ]
+ ],
+ "D": [
+  -0.054655518,
+  0.060662132,
+  0.000688734,
+  0.000263121,
+  -0.019999813
+ ],
+ "which_candidate": "A_inv",
+ "candidate_A_is_correct": true,
+ "T_cam_base": [
+  [
+   -0.9922535797097448,
+   0.12353347608818613,
+   -0.012851156519385511,
+   -1.0368138713347872
+  ],
+  [
+   0.06481077888603237,
+   0.4267266517241158,
+   -0.9020492531873315,
+   0.04166383584788097
+  ],
+  [
+   -0.10595636071359,
+   -0.8959053580464712,
+   -0.4314310857116139,
+   0.9361884395654277
+  ],
+  [
+   0.0,
+   0.0,
+   0.0,
+   1.0
+  ]
+ ],
+ "tcp_to_disc_offset_base_m": [
+  0.07799078680986264,
+  0.28336149392601884,
+  -0.09708520447962969
+ ],
+ "offset_norm_mm": 309.5187167136394,
+ "n_glow_obs": 41,
+ "reproj_median_px": 64.30218249193312,
+ "reproj_p90_px": 136.2598604503146,
+ "note": "real projection (extrinsic+intrinsic); TCP->disc offset is a base-frame approximation of a tool-frame constant, recovered from LED-glow contact across frames; few-cm residual remains. Candidate B fails entirely (points behind camera / out of frame)."
+}

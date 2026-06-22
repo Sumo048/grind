@@ -9,14 +9,15 @@
   5. waypoints (dots) sized/coloured by dwell weight
   + 3x4 grid of all 12, + coverage%/waypoint-count-vs-pass summary panel.
 
-(2) ILLUSTRATIVE image overlay — clearly labelled NON-metric and QUALITATIVE.
-  For a few late passes with a usable /cam_watch/color frame, shade the
-  approximate seam region the planner services over the visible grind scar.
-  No waypoints are projected: without camera extrinsics, waypoint-level image
-  placement is unachievable, so none is implied (no homography/PnP). Caption:
-  "planner covers this region (illustrative, non-metric)". No camera
-  calibration exists: shared_issues #4,
-  thermal_extrinsics/reports/p3_validation_negative.md.
+(2) REAL metric image overlay — planner waypoints projected onto the color
+  frame via the provided extrinsic (validated as candidate A = T_cam_base via
+  inv; candidate B fails), the color intrinsics, and the recovered TCP→disc
+  offset (scripts/c4_camera_fit.py writes cache/camera_projection.json). This
+  is a true projection (object→base→camera), NOT a manual 2D fit. A few-cm
+  reprojection residual remains (the base-frame offset approximates a
+  tool-frame constant; the wrist rotates slightly during a pass) — stated in
+  the caption, not hidden. Supersedes the earlier illustrative version now that
+  extrinsics are available.
 
 No new planning logic: extent via `planner.occupied_cells`, plans from
 `outputs/waypoints_pass_<i>.json`, stats from `cache/c_eval.json`.
@@ -57,20 +58,15 @@ CMAP = plt.get_cmap("tab10")
 FRAME_NOTE = ("object/TCP (u,v) frame — NOT a camera image; no metric "
               "image↔robot registration exists (shared_issues #4)")
 
-# (2) Illustrative image overlay: grind-scar endpoints in the representative
-# color frame, PICKED BY EYE (full-res px, NOT detected/calibrated). The plate
-# is re-fixtured per session so each pass needs its own pick. These define a
-# manual 2D similarity object-extent -> scar; they are anchors for an
-# illustration, not measurements.
+# (2) REAL metric image overlay: project planner waypoints object->base->camera
+# using the provided extrinsic (validated as candidate A, used as T_cam_base =
+# inv(A); candidate B fails) + the color intrinsics, plus the recovered
+# TCP->disc offset (the unmeasured flange->tooltip constant). All of that is
+# computed + cached by scripts/c4_camera_fit.py.
 COLOR_TOPIC = "/cam_watch/color/image_raw"
-MANUAL_SCAR_PX = {              # pass -> (scar_end_a, scar_end_b) image px
-    8:  ((575, 428), (600, 490)),
-    10: ((560, 425), (595, 495)),
-    11: ((565, 425), (608, 498)),
-}
-IMG_CAVEAT = ("ILLUSTRATIVE — no camera extrinsics available (shared_issues "
-              "#4, thermal_extrinsics p3_validation_negative); waypoints "
-              "anchored to visible scar by manual 2D fit, NOT metric projection")
+CAM_JSON = APPROACH / "cache" / "camera_projection.json"
+EPOCHS = REPO / "data" / "processed" / "03c_audio_cache" / "epochs.json"
+IMAGE_PASSES = [8, 10, 11]      # late passes with a clear plate + during-contact frames
 
 
 def load_stats():
@@ -211,60 +207,91 @@ def summary_fig(stats):
     print("wrote coverage_summary.png")
 
 
-# ----------------------------------------- (2) illustrative image overlays
-def _last_color_frame(pass_id):
-    import zarr
+# --------------------------------- (2) REAL metric image overlay (projected)
+def _during_contact_frame(pass_id, root, ep):
+    """A color frame from mid-contact (tool down on the plate), + the rgb."""
     from grind.io_mcap import read_images
-    ses = zarr.open_group(ZARR, mode="r")[pass_id].attrs["session"]
+    ses = root[pass_id].attrs["session"]
     ims = read_images(REPO / "rosbags" / ses, COLOR_TOPIC)
     if ims is None or len(ims.images) == 0:
         return None
-    return ims.images[-1]                       # rgb8, tool lifted at pass end
+    ct = (ims.log_t - ep[ses]) / 1e9
+    zt = np.asarray(root[pass_id]["t"])
+    cand = [i for i in range(len(ct)) if zt.min() + 3 < ct[i] < zt.max() - 3]
+    fi = cand[len(cand) // 2] if cand else len(ims.images) // 2
+    return ims.images[fi]
 
 
 def image_overlays():
-    """QUALITATIVE illustrative overlay: shade the approximate seam region the
-    planner covers on the color frame. No waypoint projection — without camera
-    extrinsics, waypoint-level image placement is not achievable, so none is
-    implied. The shaded region is a translucent band over the manually-picked
-    scar extent only."""
-    from matplotlib.patches import Polygon
+    """REAL metric overlay: project the planner waypoints object->base->camera
+    via the provided (validated) extrinsic + intrinsics + recovered TCP->disc
+    offset (scripts/c4_camera_fit.py). Not a manual 2D fit. A few-cm
+    reprojection residual remains (base-frame offset approximating a tool-frame
+    constant) — stated in the caption."""
+    import cv2
+    import zarr
+    if not CAM_JSON.exists():
+        print("  camera_projection.json missing — run scripts/c4_camera_fit.py; "
+              "skipping image overlays")
+        return
+    cam = json.loads(CAM_JSON.read_text())
+    K = np.array(cam["K"]); Dd = np.array(cam["D"])
+    Tcb = np.array(cam["T_cam_base"]); off = np.array(cam["tcp_to_disc_offset_base_m"])
+    med = cam["reproj_median_px"]
+    root = zarr.open_group(ZARR, mode="r")
+    ca = root["canonical"].attrs
+    origin = np.array(ca["origin"])
+    R = np.stack([ca["u_axis"], ca["v_axis"], ca["normal"]], axis=1)
+    ep = json.loads(EPOCHS.read_text())
     OVR.mkdir(parents=True, exist_ok=True)
+
+    def proj(obj_xyz):
+        b = (R @ obj_xyz.T).T + origin + off          # object -> base + disc offset
+        pc = (Tcb @ np.c_[b, np.ones(len(b))].T).T[:, :3]
+        px, _ = cv2.projectPoints(pc.reshape(-1, 1, 3), np.zeros(3), np.zeros(3),
+                                  K, Dd)
+        return px.reshape(-1, 2)
+
     done = []
-    for idx, (a, b) in MANUAL_SCAR_PX.items():
+    for idx in IMAGE_PASSES:
         p = f"pass_{idx:02d}"
-        rgb = _last_color_frame(p)
+        rgb = _during_contact_frame(p, root, ep)
         if rgb is None:
             print(f"  {p}: no color frame, skipped")
             continue
-        a, b = np.array(a, float), np.array(b, float)
-        d = b - a
-        n = np.array([-d[1], d[0]])
-        n = n / (np.hypot(*n) + 1e-9)
-        hw = 26.0   # px, purely a drawing width — NOT a measurement
-        quad = np.array([a + n * hw, b + n * hw, b - n * hw, a - n * hw])
+        from planner import occupied_cells
+        cells, _ = occupied_cells(cloud.load_pass(p, ZARR).pts_obj)
+        cells3 = np.column_stack([cells, np.zeros(len(cells))])
         doc = json.loads((OUT / f"waypoints_{p}.json").read_text())
+        wp = np.array([w["position_m"] for w in doc["waypoints"]])
+        cpx, ppx = proj(cells3), proj(wp)
 
-        fig, ax = plt.subplots(figsize=(9, 5.4))
+        fig, ax = plt.subplots(figsize=(9, 5.6))
         ax.imshow(rgb)
-        ax.add_patch(Polygon(quad, closed=True, facecolor="orange",
-                             alpha=0.33, edgecolor="orange", lw=1.5,
-                             label="planner covers this region"))
-        ax.set_xlim(440, 820); ax.set_ylim(600, 360)
-        ax.set_title(f"{p}: region the full-coverage plan services "
-                     f"({doc['stats']['n_waypoints']} wp) — ILLUSTRATIVE, "
-                     "non-metric", fontsize=10)
-        ax.legend(fontsize=8, loc="lower right", framealpha=0.9)
+        ax.scatter(cpx[:, 0], cpx[:, 1], s=12, c="#7fd0ff", alpha=0.45, lw=0,
+                   label="seam-band extent (projected)")
+        ax.plot(ppx[:, 0], ppx[:, 1], "-", lw=1.4, c="orange",
+                label="boustrophedon path (projected)")
+        ax.scatter(ppx[:, 0], ppx[:, 1], s=12, c="yellow", edgecolors="k",
+                   lw=0.3, label="waypoints")
+        ax.scatter(*ppx[0], marker="^", s=120, facecolor="lime", edgecolor="k",
+                   zorder=6, label="start")
+        ax.set_xlim(440, 840); ax.set_ylim(620, 340)
+        ax.set_title(f"{p}: planner plan projected onto color frame "
+                     f"({doc['stats']['n_waypoints']} wp) — REAL projection",
+                     fontsize=10)
+        ax.legend(fontsize=7, loc="lower right", framealpha=0.9)
         ax.axis("off")
         fig.text(0.5, 0.012,
-                 "planner covers this region (illustrative, non-metric) — "
-                 + IMG_CAVEAT, ha="center", fontsize=7, color="darkred",
-                 wrap=True)
+                 f"metric projection via provided extrinsic ({cam['which_candidate']}) "
+                 f"+ color intrinsics + recovered TCP→disc offset; ~{med:.0f}px "
+                 "(~few-cm) reprojection residual, not pixel-exact (c4_camera_fit)",
+                 ha="center", fontsize=7, color="darkgreen", wrap=True)
         fig.tight_layout(rect=(0, 0.05, 1, 1))
         fig.savefig(OVR / f"image_{p}.png", dpi=DPI)
         plt.close(fig)
         done.append(p)
-    print(f"wrote {len(done)} qualitative image overlays: {done}")
+    print(f"wrote {len(done)} REAL projected image overlays: {done}")
 
 
 def main():

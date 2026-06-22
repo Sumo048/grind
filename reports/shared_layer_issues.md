@@ -47,6 +47,20 @@ Shared layer is frozen; nothing here was edited — log only.
    the visible grind scar). Needs a calibration target or recorded
    extrinsics; out of scope for this data layer.
 
+   **Update (2026-06-23): color extrinsics now provided externally and
+   VALIDATED.** A 4×4 base↔color-camera transform was supplied (T_cam_base =
+   inv of the provided "camera-pose-in-base" matrix). With the color intrinsics
+   (`/cam_watch/color/camera_info`: fx≈645.9, plumb_bob) it gives a real 3D→2D
+   projection: the recorded TCP projects onto the grinder and tracks it across
+   frames (ar_planner reports/c4_image_projection.md, scripts/c4_camera_fit.py).
+   Caveat that remains: `tip_xyz` is the controller tool-ref, NOT the disc
+   contact (the unmeasured flange→tooltip offset, CONTRACT tcp_offset_provided
+   =false) — recovered here as a constant base-frame offset (~310 mm) from the
+   LED glow, leaving ~64 px (~8 cm) reprojection residual. So image overlays
+   are now metric (not the earlier manual 2D fit), just not pixel-exact at the
+   contact. The earlier glow-based registration failure (corr 0.17) was the
+   absence of extrinsics, not an intrinsic impossibility.
+
 5. **TCP contact cloud conflates workpiece grinding with off-surface tool
    motion.** The per-pass `tip_xyz` includes the tool climbing the fixturing
    clamps (z up to +10 mm above the canonical plane) and off-plate

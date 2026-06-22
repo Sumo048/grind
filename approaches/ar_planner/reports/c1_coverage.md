@@ -120,12 +120,11 @@ keeps 100 % while removing the self-cross). Plans:
    boustrophedon+TSP path with start/numbers, dwell-weighted waypoints),
    `coverage_overlays/all_passes_grid.png`, `coverage_summary.png`
    (coverage % + waypoint/area vs pass).
-2. **Illustrative image overlays (qualitative)** —
-   `coverage_overlays/image_pass_{08,10,11}.png`: a translucent band shading the
-   approximate seam region the plan services, over the representative color
-   frame, captioned "planner covers this region (illustrative, non-metric)".
-   **No waypoints are projected** — without camera extrinsics waypoint-level
-   image placement is unachievable, so none is implied (no homography/PnP; no
-   extrinsics exist — shared_issues #4,
-   thermal_extrinsics/reports/p3_validation_negative.md). Shown only for the 3
-   late passes whose plate scar is clearly visible.
+2. **Real image projection** — `coverage_overlays/image_pass_{08,10,11}.png`:
+   the seam-band extent + boustrophedon path + waypoints **projected**
+   (object→base→camera) onto a during-contact color frame, now that camera
+   extrinsics are available. Uses the validated extrinsic (candidate A) +
+   color intrinsics + the recovered TCP→disc offset; ~64 px (~few-cm)
+   reprojection residual — metric, not pixel-exact. Method + validation in
+   `c4_image_projection.md` / `scripts/c4_camera_fit.py`. (Supersedes the
+   earlier illustrative manual-2D-fit overlay.)
