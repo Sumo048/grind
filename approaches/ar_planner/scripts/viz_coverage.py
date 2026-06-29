@@ -66,7 +66,7 @@ FRAME_NOTE = ("object/TCP (u,v) frame — NOT a camera image; no metric "
 COLOR_TOPIC = "/cam_watch/color/image_raw"
 CAM_JSON = APPROACH / "cache" / "camera_projection.json"
 EPOCHS = REPO / "data" / "processed" / "03c_audio_cache" / "epochs.json"
-IMAGE_PASSES = [8, 10, 11]      # late passes with a clear plate + during-contact frames
+IMAGE_PASSES = list(range(12))     # all passes
 
 
 def load_stats():
@@ -284,8 +284,9 @@ def image_overlays():
         ax.axis("off")
         fig.text(0.5, 0.012,
                  f"metric projection via provided extrinsic ({cam['which_candidate']}) "
-                 f"+ color intrinsics + recovered TCP→disc offset; ~{med:.0f}px "
-                 "(~few-cm) reprojection residual, not pixel-exact (c4_camera_fit)",
+                 f"+ color intrinsics + recovered TCP→disc offset (~{med:.0f}px on "
+                 "fit passes 8/10/11; same physical offset applied to all 12, "
+                 "larger residual elsewhere) — not pixel-exact (c4_camera_fit)",
                  ha="center", fontsize=7, color="darkgreen", wrap=True)
         fig.tight_layout(rect=(0, 0.05, 1, 1))
         fig.savefig(OVR / f"image_{p}.png", dpi=DPI)

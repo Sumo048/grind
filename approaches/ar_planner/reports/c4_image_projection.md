@@ -48,14 +48,23 @@ during-contact frames of passes 8/10/11:
 rotates slightly within a pass), which is why a few-cm residual remains. It is
 recovered from the glow + the known camera model — not a free 2D image fit.
 
-## 4. Overlays
+## 4. Overlays — all 12 passes
 
-`reports/coverage_overlays/image_pass_{08,10,11}.png`: the seam-band extent +
+`reports/coverage_overlays/image_pass_{00..11}.png`: the seam-band extent +
 boustrophedon path + waypoints projected (object→base + offset→camera) onto a
 during-contact frame. The plan lands on the plate over the grind scar. Caption
 on each figure states it is a real projection via candidate A + intrinsics +
 recovered offset, with the ~64 px residual — **metric, but not pixel-exact at
 the contact point.**
+
+The TCP→disc offset is **one physical constant**, recovered from the
+cleanest-glow passes (8/10/11, 41 frames, 64 px) and **applied to all 12**.
+The other passes inherit the same offset; their reprojection residual is
+larger (the base-frame offset approximates a tool-frame constant, and those
+frames' glow is noisier/occluded — refitting over all 12 degrades to 226 px,
+so the clean subset is used deliberately). All 12 land on the plate; the
+non-fit passes are slightly looser. The object-frame metric overlays remain
+the exact figures.
 
 ## What changed vs the earlier "illustrative" overlay
 

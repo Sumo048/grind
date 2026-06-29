@@ -16,7 +16,7 @@ Steps:
      projected TCP lands on the grinder body, ~tool-length above the disc. So
      recover a constant base-frame TCP->disc offset `t` by matching the
      projected disc (TCP + t) to the auto-detected LED-glow contact across all
-     during-contact frames of passes 8/10/11.
+     during-contact frames of the cleanest-glow passes (8/10/11), applied to all 12.
   3. Write cache/camera_projection.json (K, D, T_cam_base, offset, residual,
      which candidate) for viz_coverage.py.
 
@@ -64,7 +64,11 @@ CAND = {
                    [-0.43143, 0.01285, 0.90206, 0.42816],
                    [0, 0, 0, 1]]),
 }
-IMG_PASSES = [8, 10, 11]
+# Offset is ONE physical constant; recover it from the cleanest-glow passes
+# (8/10/11: clear during-contact frames) and apply to all 12. Fitting over all
+# 12 is noisier (many frames' glow blob is occluded / competes with other blue)
+# and degrades the fit (226 px vs 64 px), so the subset is used deliberately.
+OFFSET_PASSES = [8, 10, 11]
 
 
 def project(Tcb, base_xyz):
@@ -106,7 +110,7 @@ def glow_bottom(img, near):
 def recover_offset(root, Tcb):
     ep = json.loads(EPOCHS.read_text())
     obs = []
-    for pi in IMG_PASSES:
+    for pi in OFFSET_PASSES:
         p = f"pass_{pi:02d}"
         ses = root[p].attrs["session"]
         jt0 = ep[ses]
