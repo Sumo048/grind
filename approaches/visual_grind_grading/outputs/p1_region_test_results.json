@@ -1,0 +1,18 @@
+{
+  "seam": {
+    "all(0-11)/color": 0.611,
+    "all(0-11)/texture": 0.443,
+    "early(0-5)/color": -0.555,
+    "early(0-5)/texture": 0.173,
+    "late(6-11)/color": -0.662,
+    "late(6-11)/texture": -0.537
+  },
+  "table_sameshape": {
+    "all(0-11)/color": 0.114,
+    "all(0-11)/texture": -0.355,
+    "early(0-5)/color": -0.773,
+    "early(0-5)/texture": -0.963,
+    "late(6-11)/color": -0.794,
+    "late(6-11)/texture": -0.957
+  }
+}

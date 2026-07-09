@@ -1,0 +1,15 @@
+{
+  "chance_6way": 0.167,
+  "seam_random6_acc": 0.488,
+  "table_random6_acc": 0.331,
+  "seam_singlefeat_mono_0_5": {
+    "tex3": -0.203,
+    "tex4": 0.044,
+    "tex5": -0.11,
+    "tex6": -0.318,
+    "tex7": 0.289,
+    "tex8": 0.326,
+    "tex9": -0.443,
+    "tex10": -0.34
+  }
+}

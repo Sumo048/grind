@@ -1,0 +1,338 @@
+{
+  "scoping": "held-out grading quality. Angle-out = real invariance test (breaks grit\u2261image). grind pass-out CONFOUNDED (pass\u2261recording). Machinery/method test.",
+  "config": {
+    "encoders": [
+      "shallow",
+      "deep"
+    ],
+    "seeds_angle": [
+      0,
+      1,
+      2
+    ],
+    "seed_folds": 0,
+    "lam": 1.0,
+    "ep": 50,
+    "temp": 0.1,
+    "batch": 256,
+    "mt": 8
+  },
+  "results": {
+    "shallow": {
+      "angle_out": {
+        "rho_grit_mean": 0.9301,
+        "rho_grit_std": 0.0068,
+        "ra_spearman_mean": -0.9619,
+        "per_seed": [
+          {
+            "rho": 0.9319,
+            "per_grit_g": {
+              "0": 0.7411,
+              "1": 0.8349,
+              "2": 0.894,
+              "3": 0.9114,
+              "4": 0.9442,
+              "5": 0.9695,
+              "6": 0.9851
+            },
+            "ra_spearman": -0.9429,
+            "ra_pearson": -0.9759,
+            "n_test": 4960
+          },
+          {
+            "rho": 0.9374,
+            "per_grit_g": {
+              "0": 0.607,
+              "1": 0.7257,
+              "2": 0.8208,
+              "3": 0.9039,
+              "4": 0.9392,
+              "5": 0.984,
+              "6": 0.9844
+            },
+            "ra_spearman": -0.9429,
+            "ra_pearson": -0.954,
+            "n_test": 4960
+          },
+          {
+            "rho": 0.921,
+            "per_grit_g": {
+              "0": 0.7237,
+              "1": 0.8024,
+              "2": 0.8675,
+              "3": 0.9159,
+              "4": 0.9464,
+              "5": 0.9789,
+              "6": 0.9732
+            },
+            "ra_spearman": -1.0,
+            "ra_pearson": -0.9602,
+            "n_test": 4960
+          }
+        ],
+        "seeds": [
+          0,
+          1,
+          2
+        ]
+      },
+      "sand_gritout": {
+        "levels": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "ghat": [
+          0.7277,
+          0.7836,
+          0.8844,
+          0.9602,
+          0.8773,
+          0.9516,
+          0.9907
+        ],
+        "rho": 0.8214
+      },
+      "grind_passout": {
+        "levels": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "ghat": [
+          0.6786,
+          0.7816,
+          0.9061,
+          0.9087,
+          0.8642,
+          0.9628
+        ],
+        "rho": 0.8286
+      }
+    },
+    "deep": {
+      "angle_out": {
+        "rho_grit_mean": 0.9299,
+        "rho_grit_std": 0.0209,
+        "ra_spearman_mean": -0.9429,
+        "per_seed": [
+          {
+            "rho": 0.9046,
+            "per_grit_g": {
+              "0": 0.2711,
+              "1": 0.5362,
+              "2": 0.7842,
+              "3": 0.8774,
+              "4": 0.9418,
+              "5": 0.9584,
+              "6": 0.97
+            },
+            "ra_spearman": -0.9429,
+            "ra_pearson": -0.9321,
+            "n_test": 4960
+          },
+          {
+            "rho": 0.9559,
+            "per_grit_g": {
+              "0": 0.1895,
+              "1": 0.424,
+              "2": 0.6395,
+              "3": 0.7926,
+              "4": 0.8767,
+              "5": 0.9729,
+              "6": 0.9862
+            },
+            "ra_spearman": -0.9429,
+            "ra_pearson": -0.9579,
+            "n_test": 4960
+          },
+          {
+            "rho": 0.9292,
+            "per_grit_g": {
+              "0": 0.3525,
+              "1": 0.5159,
+              "2": 0.6737,
+              "3": 0.8278,
+              "4": 0.8793,
+              "5": 0.9401,
+              "6": 0.9542
+            },
+            "ra_spearman": -0.9429,
+            "ra_pearson": -0.9449,
+            "n_test": 4960
+          }
+        ],
+        "seeds": [
+          0,
+          1,
+          2
+        ]
+      },
+      "sand_gritout": {
+        "levels": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "ghat": [
+          0.3725,
+          0.5344,
+          0.8613,
+          0.9468,
+          0.765,
+          0.8455,
+          0.996
+        ],
+        "rho": 0.7143
+      },
+      "grind_passout": {
+        "levels": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "ghat": [
+          0.3462,
+          0.2144,
+          0.7142,
+          0.7085,
+          0.4355,
+          0.9702
+        ],
+        "rho": 0.7143
+      }
+    }
+  },
+  "_raw": {
+    "lao_shallow_s0": {
+      "rho": 0.9319,
+      "per_grit_g": {
+        "0": 0.7411,
+        "1": 0.8349,
+        "2": 0.894,
+        "3": 0.9114,
+        "4": 0.9442,
+        "5": 0.9695,
+        "6": 0.9851
+      },
+      "ra_spearman": -0.9429,
+      "ra_pearson": -0.9759,
+      "n_test": 4960
+    },
+    "lao_shallow_s1": {
+      "rho": 0.9374,
+      "per_grit_g": {
+        "0": 0.607,
+        "1": 0.7257,
+        "2": 0.8208,
+        "3": 0.9039,
+        "4": 0.9392,
+        "5": 0.984,
+        "6": 0.9844
+      },
+      "ra_spearman": -0.9429,
+      "ra_pearson": -0.954,
+      "n_test": 4960
+    },
+    "lao_shallow_s2": {
+      "rho": 0.921,
+      "per_grit_g": {
+        "0": 0.7237,
+        "1": 0.8024,
+        "2": 0.8675,
+        "3": 0.9159,
+        "4": 0.9464,
+        "5": 0.9789,
+        "6": 0.9732
+      },
+      "ra_spearman": -1.0,
+      "ra_pearson": -0.9602,
+      "n_test": 4960
+    },
+    "llo_sandpaper_shallow_s0_q0": 0.727745532989502,
+    "llo_sandpaper_shallow_s0_q1": 0.7836201786994934,
+    "llo_sandpaper_shallow_s0_q2": 0.8843697905540466,
+    "llo_sandpaper_shallow_s0_q3": 0.9601866602897644,
+    "llo_sandpaper_shallow_s0_q4": 0.8772732019424438,
+    "llo_sandpaper_shallow_s0_q5": 0.9515892863273621,
+    "llo_sandpaper_shallow_s0_q6": 0.9906595349311829,
+    "llo_grinding_shallow_s0_q0": 0.6785683035850525,
+    "llo_grinding_shallow_s0_q1": 0.7816340923309326,
+    "llo_grinding_shallow_s0_q2": 0.906071126461029,
+    "llo_grinding_shallow_s0_q3": 0.9087375998497009,
+    "llo_grinding_shallow_s0_q4": 0.864248514175415,
+    "llo_grinding_shallow_s0_q5": 0.9627674221992493,
+    "lao_deep_s0": {
+      "rho": 0.9046,
+      "per_grit_g": {
+        "0": 0.2711,
+        "1": 0.5362,
+        "2": 0.7842,
+        "3": 0.8774,
+        "4": 0.9418,
+        "5": 0.9584,
+        "6": 0.97
+      },
+      "ra_spearman": -0.9429,
+      "ra_pearson": -0.9321,
+      "n_test": 4960
+    },
+    "lao_deep_s1": {
+      "rho": 0.9559,
+      "per_grit_g": {
+        "0": 0.1895,
+        "1": 0.424,
+        "2": 0.6395,
+        "3": 0.7926,
+        "4": 0.8767,
+        "5": 0.9729,
+        "6": 0.9862
+      },
+      "ra_spearman": -0.9429,
+      "ra_pearson": -0.9579,
+      "n_test": 4960
+    },
+    "lao_deep_s2": {
+      "rho": 0.9292,
+      "per_grit_g": {
+        "0": 0.3525,
+        "1": 0.5159,
+        "2": 0.6737,
+        "3": 0.8278,
+        "4": 0.8793,
+        "5": 0.9401,
+        "6": 0.9542
+      },
+      "ra_spearman": -0.9429,
+      "ra_pearson": -0.9449,
+      "n_test": 4960
+    },
+    "llo_sandpaper_deep_s0_q0": 0.3724532723426819,
+    "llo_sandpaper_deep_s0_q1": 0.5344048738479614,
+    "llo_sandpaper_deep_s0_q2": 0.8613331317901611,
+    "llo_sandpaper_deep_s0_q3": 0.9468250870704651,
+    "llo_sandpaper_deep_s0_q4": 0.7649837732315063,
+    "llo_sandpaper_deep_s0_q5": 0.8454576730728149,
+    "llo_sandpaper_deep_s0_q6": 0.9960366487503052,
+    "llo_grinding_deep_s0_q0": 0.3461515009403229,
+    "llo_grinding_deep_s0_q1": 0.21435360610485077,
+    "llo_grinding_deep_s0_q2": 0.7141717076301575,
+    "llo_grinding_deep_s0_q3": 0.7084825038909912,
+    "llo_grinding_deep_s0_q4": 0.43548065423965454,
+    "llo_grinding_deep_s0_q5": 0.9702257513999939
+  }
+}

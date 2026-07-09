@@ -1,0 +1,38 @@
+{
+  "seam/all(0-11)": {
+    "rho_frame": 0.616,
+    "perm_p": null
+  },
+  "seam/early(0-5)": {
+    "rho_frame": 0.17,
+    "perm_p": 0.044
+  },
+  "seam/late(6-11)": {
+    "rho_frame": 0.523,
+    "perm_p": 0.011
+  },
+  "table/all(0-11)": {
+    "rho_frame": 0.678,
+    "perm_p": null
+  },
+  "table/early(0-5)": {
+    "rho_frame": 0.524,
+    "perm_p": 0.014
+  },
+  "table/late(6-11)": {
+    "rho_frame": -0.222,
+    "perm_p": 0.031
+  },
+  "seam_early_single_feat_rho": {
+    "bead_contrast": -0.2,
+    "bead_curv": 0.084,
+    "bead_width": 0.385,
+    "row_var": 0.193,
+    "spec_frac": -0.424,
+    "spec_top": -0.06,
+    "spec_sharp": 0.408,
+    "coherence": -0.3,
+    "orient": 0.138,
+    "grad_mag": -0.184
+  }
+}

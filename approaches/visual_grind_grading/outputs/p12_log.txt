@@ -1,0 +1,16 @@
+seam patches=6000  plate patches=6000
+
+(1) RANDOM-BLOCK split grading [LEAKY: session in train+test] — Spearman on held-out patches
+region group        hand_rho  cnn_rho
+seam   all(0-11)      +0.438   +0.776
+seam   early(0-5)     +0.280   +0.360
+seam   late(6-11)     +0.208   +0.121
+plate  all(0-11)      +0.205   +0.616
+plate  early(0-5)     +0.047   +0.114
+plate  late(6-11)     +0.167   -0.047
+
+(2) SUPERVISED CONTRASTIVE + anchor-distance
+  seam  : B1 leaky random-split rho=+0.799   B2 honest LOPO-ordinal rho=+0.524
+  plate : B1 leaky random-split rho=+0.669   B2 honest LOPO-ordinal rho=+0.601
+
+wrote /home/soumojit/grind/approaches/visual_grind_grading/outputs/p12_results.json

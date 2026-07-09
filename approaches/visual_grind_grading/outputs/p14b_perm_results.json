@@ -1,0 +1,12 @@
+{
+  "seam_patch_texture_early": {
+    "rho": 0.145,
+    "perm_p_onesided": 0.042
+  },
+  "roiMinusPlate_frame_texture_early": {
+    "rho": 0.771,
+    "perm_p_onesided": 0.044
+  },
+  "n_passes": 6,
+  "n_perms": 720
+}

@@ -1,0 +1,26 @@
+{
+  "pass_00": {
+    "total_frames": 95,
+    "usable": 95
+  },
+  "pass_01": {
+    "total_frames": 18,
+    "usable": 18
+  },
+  "pass_02": {
+    "total_frames": 51,
+    "usable": 51
+  },
+  "pass_03": {
+    "total_frames": 43,
+    "usable": 43
+  },
+  "pass_04": {
+    "total_frames": 78,
+    "usable": 78
+  },
+  "pass_05": {
+    "total_frames": 6,
+    "usable": 6
+  }
+}

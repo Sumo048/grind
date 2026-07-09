@@ -1,0 +1,16 @@
+pass_00: 35 clean frames
+pass_01: 9 clean frames
+pass_02: 15 clean frames
+pass_03: 5 clean frames
+pass_04: 25 clean frames
+pass_05: 6 clean frames
+
+=== WIDTH 41px, DENSE clean early (n_frames=95) ===
+  seam  hand=-0.142 (perm p=0.172)   cnn=+0.543
+  plate hand=-0.702                  cnn=-0.429
+
+=== WIDTH 60px, DENSE clean early (n_frames=95) ===
+  seam  hand=-0.307 (perm p=0.225)   cnn=+0.714
+  plate hand=-0.720                  cnn=+0.600
+
+wrote /home/soumojit/grind/approaches/visual_grind_grading/outputs/p16b_dense_wide_results.json

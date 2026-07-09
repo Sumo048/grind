@@ -1,0 +1,18 @@
+{
+  "41": {
+    "seam_hand_frame_early": -0.142,
+    "plate_hand_frame_early": -0.702,
+    "seam_hand_perm_p": 0.172,
+    "seam_cnn_early": 0.543,
+    "plate_cnn_early": -0.429,
+    "n_clean_frames": 95
+  },
+  "60": {
+    "seam_hand_frame_early": -0.307,
+    "plate_hand_frame_early": -0.72,
+    "seam_hand_perm_p": 0.225,
+    "seam_cnn_early": 0.714,
+    "plate_cnn_early": 0.6,
+    "n_clean_frames": 95
+  }
+}

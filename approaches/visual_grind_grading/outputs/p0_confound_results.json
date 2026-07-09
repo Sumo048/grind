@@ -1,0 +1,69 @@
+{
+  "rois": {
+    "strip_plate": [
+      430,
+      345,
+      660,
+      480
+    ],
+    "bg_table_bot": [
+      360,
+      640,
+      760,
+      715
+    ],
+    "bg_table_left": [
+      40,
+      450,
+      260,
+      610
+    ],
+    "bg_table_right": [
+      770,
+      450,
+      980,
+      610
+    ]
+  },
+  "patch": 32,
+  "stride": 24,
+  "feat_names": [
+    "meanB",
+    "meanG",
+    "meanR",
+    "stdB",
+    "stdG",
+    "stdR",
+    "laplvar",
+    "gradE",
+    "glcm_contrast",
+    "glcm_homog",
+    "entropy"
+  ],
+  "results": {
+    "strip_plate": {
+      "n_patches": 540,
+      "lopo_rho_patch": 0.672,
+      "lopo_rho_passmedian": 0.629,
+      "best_single_feat_rho": 0.874
+    },
+    "bg_table_bot": {
+      "n_patches": 384,
+      "lopo_rho_patch": 0.449,
+      "lopo_rho_passmedian": 0.601,
+      "best_single_feat_rho": 0.755
+    },
+    "bg_table_left": {
+      "n_patches": 576,
+      "lopo_rho_patch": 0.522,
+      "lopo_rho_passmedian": 0.573,
+      "best_single_feat_rho": 0.797
+    },
+    "bg_table_right": {
+      "n_patches": 576,
+      "lopo_rho_patch": 0.443,
+      "lopo_rho_passmedian": 0.531,
+      "best_single_feat_rho": 0.622
+    }
+  }
+}

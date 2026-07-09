@@ -1,0 +1,106 @@
+{
+  "12": {
+    "seam/all": {
+      "hand_tex": 0.273,
+      "cnn": 0.741
+    },
+    "seam/early(0-5)": {
+      "hand_tex": 0.647,
+      "cnn": 0.657
+    },
+    "seam/late(6-11)": {
+      "hand_tex": -0.499,
+      "cnn": 0.6
+    },
+    "plate/all": {
+      "hand_tex": 0.127,
+      "cnn": 0.902
+    },
+    "plate/early(0-5)": {
+      "hand_tex": -0.64,
+      "cnn": -0.371
+    },
+    "plate/late(6-11)": {
+      "hand_tex": -0.911,
+      "cnn": 0.029
+    }
+  },
+  "41": {
+    "seam/all": {
+      "hand_tex": 0.731,
+      "cnn": 0.769
+    },
+    "seam/early(0-5)": {
+      "hand_tex": 0.728,
+      "cnn": 0.829
+    },
+    "seam/late(6-11)": {
+      "hand_tex": -0.407,
+      "cnn": 0.829
+    },
+    "plate/all": {
+      "hand_tex": 0.147,
+      "cnn": 0.671
+    },
+    "plate/early(0-5)": {
+      "hand_tex": -0.881,
+      "cnn": 0.029
+    },
+    "plate/late(6-11)": {
+      "hand_tex": -0.908,
+      "cnn": -0.6
+    }
+  },
+  "60": {
+    "seam/all": {
+      "hand_tex": 0.722,
+      "cnn": 0.769
+    },
+    "seam/early(0-5)": {
+      "hand_tex": 0.634,
+      "cnn": 0.829
+    },
+    "seam/late(6-11)": {
+      "hand_tex": -0.391,
+      "cnn": -0.257
+    },
+    "plate/all": {
+      "hand_tex": 0.184,
+      "cnn": 0.776
+    },
+    "plate/early(0-5)": {
+      "hand_tex": -0.941,
+      "cnn": -0.029
+    },
+    "plate/late(6-11)": {
+      "hand_tex": -0.78,
+      "cnn": -0.486
+    }
+  },
+  "80": {
+    "seam/all": {
+      "hand_tex": 0.709,
+      "cnn": 0.671
+    },
+    "seam/early(0-5)": {
+      "hand_tex": 0.694,
+      "cnn": 0.714
+    },
+    "seam/late(6-11)": {
+      "hand_tex": -0.329,
+      "cnn": -0.657
+    },
+    "plate/all": {
+      "hand_tex": 0.581,
+      "cnn": 0.755
+    },
+    "plate/early(0-5)": {
+      "hand_tex": -0.609,
+      "cnn": -0.543
+    },
+    "plate/late(6-11)": {
+      "hand_tex": -0.701,
+      "cnn": 0.429
+    }
+  }
+}

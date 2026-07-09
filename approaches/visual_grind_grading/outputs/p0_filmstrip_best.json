@@ -1,0 +1,86 @@
+[
+  {
+    "pass": "pass_00",
+    "session": "grinding_20260605_154259",
+    "best_frame": 85,
+    "best_score": 0.728,
+    "n": 95
+  },
+  {
+    "pass": "pass_01",
+    "session": "grinding_20260605_154537",
+    "best_frame": 15,
+    "best_score": 0.766,
+    "n": 18
+  },
+  {
+    "pass": "pass_02",
+    "session": "grinding_20260605_154637",
+    "best_frame": 50,
+    "best_score": 0.747,
+    "n": 51
+  },
+  {
+    "pass": "pass_03",
+    "session": "grinding_20260605_154810",
+    "best_frame": 38,
+    "best_score": 0.703,
+    "n": 43
+  },
+  {
+    "pass": "pass_04",
+    "session": "grinding_20260605_154911",
+    "best_frame": 75,
+    "best_score": 0.748,
+    "n": 78
+  },
+  {
+    "pass": "pass_05",
+    "session": "grinding_20260605_155106",
+    "best_frame": 0,
+    "best_score": 0.682,
+    "n": 6
+  },
+  {
+    "pass": "pass_06",
+    "session": "grinding_20260605_155454",
+    "best_frame": 40,
+    "best_score": -0.05,
+    "n": 80
+  },
+  {
+    "pass": "pass_07",
+    "session": "grinding_20260605_155649",
+    "best_frame": 9,
+    "best_score": -0.099,
+    "n": 28
+  },
+  {
+    "pass": "pass_08",
+    "session": "grinding_20260605_155816",
+    "best_frame": 5,
+    "best_score": -0.075,
+    "n": 19
+  },
+  {
+    "pass": "pass_09",
+    "session": "grinding_20260605_155855",
+    "best_frame": 16,
+    "best_score": -0.106,
+    "n": 59
+  },
+  {
+    "pass": "pass_10",
+    "session": "grinding_20260605_160002",
+    "best_frame": 7,
+    "best_score": -0.091,
+    "n": 13
+  },
+  {
+    "pass": "pass_11",
+    "session": "grinding_20260605_160103",
+    "best_frame": 18,
+    "best_score": -0.095,
+    "n": 23
+  }
+]

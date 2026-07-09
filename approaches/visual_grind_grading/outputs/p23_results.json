@@ -1,0 +1,17 @@
+{
+  "supcon_early 0\u20135 (dense clean)": {
+    "seam_rho": 0.886,
+    "plate_rho": -0.943,
+    "epochs": 50
+  },
+  "supcon_all 12 (endsel)": {
+    "seam_rho": 0.895,
+    "plate_rho": 0.517,
+    "epochs": 110
+  },
+  "supcon_late 6\u201311 (endsel)": {
+    "seam_rho": 0.6,
+    "plate_rho": -0.886,
+    "epochs": 110
+  }
+}

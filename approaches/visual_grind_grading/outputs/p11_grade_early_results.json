@@ -1,0 +1,12 @@
+{
+  "seam": {
+    "hand_rho": 0.013,
+    "cnn_rho": -0.864,
+    "n_frames": 238
+  },
+  "plate": {
+    "hand_rho": -0.803,
+    "cnn_rho": -0.887,
+    "n_frames": 238
+  }
+}

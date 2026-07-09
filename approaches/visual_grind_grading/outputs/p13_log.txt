@@ -1,0 +1,12 @@
+clean frames per pass: {'p00': 35, 'p01': 9, 'p02': 15, 'p03': 5, 'p04': 25, 'p05': 6, 'p06': 0, 'p07': 0, 'p08': 0, 'p09': 0, 'p10': 0, 'p11': 0}
+seam clean patches: 2310  plate clean patches: 9470
+
+region group          hand     cnn
+seam   all          -0.035   0.611
+seam   early(0-5)   -0.035  -0.106
+seam   late(6-11)      nan     nan
+plate  all          -0.917  -0.794
+plate  early(0-5)   -0.917  -0.943
+plate  late(6-11)      nan     nan
+
+wrote /home/soumojit/grind/approaches/visual_grind_grading/outputs/p13_clean_results.json and p13_clean_frames_sheet.png

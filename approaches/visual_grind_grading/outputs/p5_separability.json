@@ -1,0 +1,5 @@
+{
+  "seam_random_split_acc": 0.331,
+  "table_random_split_acc": 0.236,
+  "chance": 0.083
+}

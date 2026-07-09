@@ -1,0 +1,7 @@
+{
+  "table_only": -0.657,
+  "seam_only": -0.183,
+  "seam_plus_table": -0.147,
+  "seam_resid_after_removing_table": -0.313,
+  "seam_resid_perm_p": 0.122
+}

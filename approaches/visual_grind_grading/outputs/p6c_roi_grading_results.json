@@ -1,0 +1,36 @@
+{
+  "avg_selected_blocks": {
+    "pass_00": 95.7,
+    "pass_01": 103.9,
+    "pass_02": 101.3,
+    "pass_03": 118.4,
+    "pass_04": 75.0,
+    "pass_05": 77.8,
+    "pass_06": 162.9,
+    "pass_07": 164.7,
+    "pass_08": 182.2,
+    "pass_09": 150.3,
+    "pass_10": 159.8,
+    "pass_11": 155.3
+  },
+  "rho": {
+    "auto_roi/all(0-11)/color": 0.626,
+    "auto_roi/all(0-11)/texture": 0.76,
+    "auto_roi/early(0-5)/color": -0.933,
+    "auto_roi/early(0-5)/texture": -0.038,
+    "auto_roi/late(6-11)/color": -0.317,
+    "auto_roi/late(6-11)/texture": -0.218,
+    "hand_seam/all(0-11)/color": 0.616,
+    "hand_seam/all(0-11)/texture": 0.679,
+    "hand_seam/early(0-5)/color": -0.911,
+    "hand_seam/early(0-5)/texture": 0.112,
+    "hand_seam/late(6-11)/color": -0.088,
+    "hand_seam/late(6-11)/texture": 0.184,
+    "table/all(0-11)/color": 0.601,
+    "table/all(0-11)/texture": 0.627,
+    "table/early(0-5)/color": -0.695,
+    "table/early(0-5)/texture": -0.176,
+    "table/late(6-11)/color": -0.454,
+    "table/late(6-11)/texture": -0.649
+  }
+}

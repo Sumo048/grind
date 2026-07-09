@@ -1,0 +1,218 @@
+[
+  {
+    "pass": "pass_00",
+    "session": "grinding_20260605_154259",
+    "n_color": 95,
+    "span_s": 96.16,
+    "fps": 0.99,
+    "H": 720,
+    "W": 1280,
+    "encoding": "rgb8",
+    "saved_idxs": [
+      0,
+      1,
+      2,
+      92,
+      93,
+      94
+    ]
+  },
+  {
+    "pass": "pass_01",
+    "session": "grinding_20260605_154537",
+    "n_color": 18,
+    "span_s": 12.71,
+    "fps": 1.42,
+    "H": 720,
+    "W": 1280,
+    "encoding": "rgb8",
+    "saved_idxs": [
+      0,
+      1,
+      2,
+      15,
+      16,
+      17
+    ]
+  },
+  {
+    "pass": "pass_02",
+    "session": "grinding_20260605_154637",
+    "n_color": 51,
+    "span_s": 71.95,
+    "fps": 0.71,
+    "H": 720,
+    "W": 1280,
+    "encoding": "rgb8",
+    "saved_idxs": [
+      0,
+      1,
+      2,
+      48,
+      49,
+      50
+    ]
+  },
+  {
+    "pass": "pass_03",
+    "session": "grinding_20260605_154810",
+    "n_color": 43,
+    "span_s": 45.69,
+    "fps": 0.94,
+    "H": 720,
+    "W": 1280,
+    "encoding": "rgb8",
+    "saved_idxs": [
+      0,
+      1,
+      2,
+      40,
+      41,
+      42
+    ]
+  },
+  {
+    "pass": "pass_04",
+    "session": "grinding_20260605_154911",
+    "n_color": 78,
+    "span_s": 77.14,
+    "fps": 1.01,
+    "H": 720,
+    "W": 1280,
+    "encoding": "rgb8",
+    "saved_idxs": [
+      0,
+      1,
+      2,
+      75,
+      76,
+      77
+    ]
+  },
+  {
+    "pass": "pass_05",
+    "session": "grinding_20260605_155106",
+    "n_color": 6,
+    "span_s": 5.97,
+    "fps": 1.01,
+    "H": 720,
+    "W": 1280,
+    "encoding": "rgb8",
+    "saved_idxs": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  {
+    "pass": "pass_06",
+    "session": "grinding_20260605_155454",
+    "n_color": 80,
+    "span_s": 85.28,
+    "fps": 0.94,
+    "H": 720,
+    "W": 1280,
+    "encoding": "rgb8",
+    "saved_idxs": [
+      0,
+      1,
+      2,
+      77,
+      78,
+      79
+    ]
+  },
+  {
+    "pass": "pass_07",
+    "session": "grinding_20260605_155649",
+    "n_color": 28,
+    "span_s": 33.25,
+    "fps": 0.84,
+    "H": 720,
+    "W": 1280,
+    "encoding": "rgb8",
+    "saved_idxs": [
+      0,
+      1,
+      2,
+      25,
+      26,
+      27
+    ]
+  },
+  {
+    "pass": "pass_08",
+    "session": "grinding_20260605_155816",
+    "n_color": 19,
+    "span_s": 28.4,
+    "fps": 0.67,
+    "H": 720,
+    "W": 1280,
+    "encoding": "rgb8",
+    "saved_idxs": [
+      0,
+      1,
+      2,
+      16,
+      17,
+      18
+    ]
+  },
+  {
+    "pass": "pass_09",
+    "session": "grinding_20260605_155855",
+    "n_color": 59,
+    "span_s": 54.0,
+    "fps": 1.09,
+    "H": 720,
+    "W": 1280,
+    "encoding": "rgb8",
+    "saved_idxs": [
+      0,
+      1,
+      2,
+      56,
+      57,
+      58
+    ]
+  },
+  {
+    "pass": "pass_10",
+    "session": "grinding_20260605_160002",
+    "n_color": 13,
+    "span_s": 22.45,
+    "fps": 0.58,
+    "H": 720,
+    "W": 1280,
+    "encoding": "rgb8",
+    "saved_idxs": [
+      0,
+      1,
+      2,
+      10,
+      11,
+      12
+    ]
+  },
+  {
+    "pass": "pass_11",
+    "session": "grinding_20260605_160103",
+    "n_color": 23,
+    "span_s": 19.82,
+    "fps": 1.16,
+    "H": 720,
+    "W": 1280,
+    "encoding": "rgb8",
+    "saved_idxs": [
+      0,
+      1,
+      2,
+      20,
+      21,
+      22
+    ]
+  }
+]

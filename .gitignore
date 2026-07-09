@@ -1,8 +1,34 @@
 # raw bags live inside the repo dir but are NOT tracked
 rosbags/
+Sandpaper_data/
+
+# --- visualizations: never tracked ---
+*.png
+*.jpg
+*.jpeg
+*.gif
+*.mp4
+*.mov
+*.webm
+*.svg
+*.html
+
+# --- data / caches: pulled from Hugging Face, not tracked ---
+*.npz
+*.npy
+
+# --- model checkpoints: hosted on Hugging Face (see pull_checkpoints.sh) ---
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+
+# --- stray archives / big binaries ---
+*.zip
 
 data/processed/
 logs/
+.logs/
 .venv/
 __pycache__/
 *.pyc

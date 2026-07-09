@@ -1,0 +1,30 @@
+{
+  "usable_frames": {
+    "pass_00": 20,
+    "pass_01": 18,
+    "pass_02": 20,
+    "pass_03": 20,
+    "pass_04": 20,
+    "pass_05": 6,
+    "pass_06": 20,
+    "pass_07": 20,
+    "pass_08": 19,
+    "pass_09": 20,
+    "pass_10": 13,
+    "pass_11": 20
+  },
+  "rho": {
+    "seam/all(0-11)/color": 0.617,
+    "seam/all(0-11)/texture": 0.689,
+    "seam/early(0-5)/color": -0.916,
+    "seam/early(0-5)/texture": 0.113,
+    "seam/late(6-11)/color": -0.115,
+    "seam/late(6-11)/texture": 0.204,
+    "table/all(0-11)/color": 0.614,
+    "table/all(0-11)/texture": 0.596,
+    "table/early(0-5)/color": -0.576,
+    "table/early(0-5)/texture": -0.498,
+    "table/late(6-11)/color": -0.803,
+    "table/late(6-11)/texture": -0.561
+  }
+}

@@ -1,0 +1,175 @@
+{
+  "scoping": "MACHINERY TEST ONLY; in-sample diagnostics; grinding\u2295sandpaper \u2260 one goal.",
+  "config": {
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "epochs": 50,
+    "lam": 1.0,
+    "n_smooth": 2
+  },
+  "results": {
+    "shallow/centroid": {
+      "per_seed": [
+        {
+          "rho_grind": 0.8603,
+          "rho_sand": 0.9519,
+          "cross_cos": 0.9762,
+          "disp": 0.0772
+        },
+        {
+          "rho_grind": 0.8575,
+          "rho_sand": 0.9419,
+          "cross_cos": 0.9641,
+          "disp": 0.0966
+        },
+        {
+          "rho_grind": 0.9048,
+          "rho_sand": 0.9097,
+          "cross_cos": 0.9216,
+          "disp": 0.0833
+        }
+      ],
+      "mean": {
+        "rho_grind": [
+          0.8742,
+          0.0217
+        ],
+        "rho_sand": [
+          0.9345,
+          0.018
+        ],
+        "cross_cos": [
+          0.954,
+          0.0234
+        ],
+        "disp": [
+          0.0857,
+          0.0081
+        ]
+      }
+    },
+    "shallow/supcon": {
+      "per_seed": [
+        {
+          "rho_grind": 0.8074,
+          "rho_sand": 0.9118,
+          "cross_cos": 0.9398,
+          "disp": 0.1246
+        },
+        {
+          "rho_grind": 0.8469,
+          "rho_sand": 0.9341,
+          "cross_cos": 0.9215,
+          "disp": 0.1402
+        },
+        {
+          "rho_grind": 0.8085,
+          "rho_sand": 0.9361,
+          "cross_cos": 0.9085,
+          "disp": 0.1421
+        }
+      ],
+      "mean": {
+        "rho_grind": [
+          0.8209,
+          0.0184
+        ],
+        "rho_sand": [
+          0.9273,
+          0.011
+        ],
+        "cross_cos": [
+          0.9233,
+          0.0128
+        ],
+        "disp": [
+          0.1356,
+          0.0078
+        ]
+      }
+    },
+    "deep/centroid": {
+      "per_seed": [
+        {
+          "rho_grind": 0.9164,
+          "rho_sand": 0.9635,
+          "cross_cos": 0.9889,
+          "disp": 0.1583
+        },
+        {
+          "rho_grind": 0.8943,
+          "rho_sand": 0.9666,
+          "cross_cos": 0.9747,
+          "disp": 0.1614
+        },
+        {
+          "rho_grind": 0.903,
+          "rho_sand": 0.958,
+          "cross_cos": 0.9945,
+          "disp": 0.1363
+        }
+      ],
+      "mean": {
+        "rho_grind": [
+          0.9046,
+          0.0091
+        ],
+        "rho_sand": [
+          0.9627,
+          0.0036
+        ],
+        "cross_cos": [
+          0.986,
+          0.0083
+        ],
+        "disp": [
+          0.152,
+          0.0112
+        ]
+      }
+    },
+    "deep/supcon": {
+      "per_seed": [
+        {
+          "rho_grind": 0.8863,
+          "rho_sand": 0.9478,
+          "cross_cos": 0.9937,
+          "disp": 0.2006
+        },
+        {
+          "rho_grind": 0.9118,
+          "rho_sand": 0.9471,
+          "cross_cos": 0.9637,
+          "disp": 0.1896
+        },
+        {
+          "rho_grind": 0.8691,
+          "rho_sand": 0.896,
+          "cross_cos": 0.9761,
+          "disp": 0.1329
+        }
+      ],
+      "mean": {
+        "rho_grind": [
+          0.8891,
+          0.0175
+        ],
+        "rho_sand": [
+          0.9303,
+          0.0243
+        ],
+        "cross_cos": [
+          0.9778,
+          0.0123
+        ],
+        "disp": [
+          0.1744,
+          0.0297
+        ]
+      }
+    }
+  }
+}

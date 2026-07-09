@@ -139,3 +139,26 @@ Shared layer is frozen; nothing here was edited — log only.
     validly contributes to the pooled cloud's out-of-plane extent — it does not
     invalidate the pooled PnP (which still fails to validate; see
     reports/p3_validation_negative.md).
+
+## From approaches/visual_grind_grading (2026-06-29)
+
+11. **Color appearance is confounded for cross-pass grinding: the readable
+    cross-pass signal is a lighting/equipment step at pass 6, not surface state.**
+    The `/cam_watch/color/image_raw` stream is sparse (~1 fps, 6–95 frames/session).
+    The workpiece surface IS observable for all 12 passes via the grinder-CLEARING
+    **end frame** of each pass (last 1–2 frames; passes 6–11 are blue-tinted under
+    the grinder LED but the plate is visible — an initial min-blue-glow frame pick
+    wrongly buried these). However: passes 0–5 are neutral-lit with a green
+    angle-grinder that lifts/rests, while passes 6–11 are blue-lit (grinder LED on)
+    with a different blue-glowing grinder that stays planted and sparks — a
+    lighting + equipment change perfectly correlated with pass index. Confound gate
+    (`approaches/visual_grind_grading/` p0_confound_v2.py, p0_within_regime.py;
+    reports/p0_separability_verdict.md): a bare un-ground steel-table ROI separates
+    passes about as well as the plate by colour, and crucially, **within each
+    constant-illumination group (0–5, 6–11) the plate texture does NOT order by
+    pass** (LOPO Spearman strongly negative, same as bare table). The only positive
+    cross-pass correlation comes from the pass-6 step. Net: image appearance does
+    not encode cumulative grinding separably from session/process nuisance on this
+    data. Not a shared-layer bug; a property of the capture. A visual grading study
+    would need re-collected exposure-/white-balance-locked, constant-illumination
+    (no blue LED), single-grinder, grinder-lifted frames for all 12 passes.

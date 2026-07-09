@@ -1,0 +1,23 @@
+{
+  "thr": 0.65,
+  "rho": {
+    "roi_abs/all(0-11)/color": 0.563,
+    "roi_abs/all(0-11)/texture": 0.637,
+    "roi_abs/early(0-5)/color": -0.857,
+    "roi_abs/early(0-5)/texture": 0.013,
+    "roi_abs/late(6-11)/color": -0.203,
+    "roi_abs/late(6-11)/texture": 0.063,
+    "plate_not_roi/all(0-11)/color": 0.55,
+    "plate_not_roi/all(0-11)/texture": 0.533,
+    "plate_not_roi/early(0-5)/color": -0.86,
+    "plate_not_roi/early(0-5)/texture": -0.803,
+    "plate_not_roi/late(6-11)/color": -0.176,
+    "plate_not_roi/late(6-11)/texture": -0.254,
+    "roi_minus_plate/all(0-11)/color": 0.62,
+    "roi_minus_plate/all(0-11)/texture": 0.721,
+    "roi_minus_plate/early(0-5)/color": -0.81,
+    "roi_minus_plate/early(0-5)/texture": -0.061,
+    "roi_minus_plate/late(6-11)/color": -0.179,
+    "roi_minus_plate/late(6-11)/texture": -0.087
+  }
+}

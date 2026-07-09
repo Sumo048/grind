@@ -1,0 +1,18 @@
+{
+  "seam/early/texture": {
+    "rho": 0.113,
+    "perm_p": 0.039
+  },
+  "seam/late/texture": {
+    "rho": 0.204,
+    "perm_p": 0.011
+  },
+  "table/early/texture": {
+    "rho": -0.498,
+    "perm_p": 0.314
+  },
+  "table/late/texture": {
+    "rho": -0.561,
+    "perm_p": 0.103
+  }
+}

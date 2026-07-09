@@ -1,0 +1,106 @@
+{
+  "deep_centroid_L1_s0": {
+    "slope": -0.923,
+    "r": -0.915,
+    "nn_rho": 0.986,
+    "intra_g": 0.558,
+    "intra_s": 0.776,
+    "inter": 0.632
+  },
+  "deep_centroid_L1_s1": {
+    "slope": -0.927,
+    "r": -0.9,
+    "nn_rho": 0.986,
+    "intra_g": 0.552,
+    "intra_s": 0.764,
+    "inter": 0.634
+  },
+  "deep_centroid_L1_s2": {
+    "slope": -0.745,
+    "r": -0.88,
+    "nn_rho": 1.0,
+    "intra_g": 0.656,
+    "intra_s": 0.792,
+    "inter": 0.694
+  },
+  "shallow_L0.0_s0": {
+    "slope": -0.194,
+    "r": -0.442,
+    "nn_rho": 0.926,
+    "intra_g": 0.807,
+    "intra_s": 0.855,
+    "inter": 0.727
+  },
+  "shallow_L0.0_s1": {
+    "slope": -0.255,
+    "r": -0.659,
+    "nn_rho": 0.986,
+    "intra_g": 0.811,
+    "intra_s": 0.859,
+    "inter": 0.767
+  },
+  "shallow_L0.0_s2": {
+    "slope": -0.308,
+    "r": -0.648,
+    "nn_rho": 0.971,
+    "intra_g": 0.778,
+    "intra_s": 0.847,
+    "inter": 0.713
+  },
+  "shallow_L1.0_s0": {
+    "slope": -0.314,
+    "r": -0.694,
+    "nn_rho": 0.971,
+    "intra_g": 0.821,
+    "intra_s": 0.878,
+    "inter": 0.812
+  },
+  "shallow_L1.0_s1": {
+    "slope": -0.462,
+    "r": -0.768,
+    "nn_rho": 0.986,
+    "intra_g": 0.758,
+    "intra_s": 0.856,
+    "inter": 0.762
+  },
+  "shallow_L1.0_s2": {
+    "slope": -0.424,
+    "r": -0.699,
+    "nn_rho": 0.971,
+    "intra_g": 0.853,
+    "intra_s": 0.87,
+    "inter": 0.792
+  },
+  "untrained_shallow": {
+    "slope": 0.002,
+    "r": 0.058,
+    "nn_rho": NaN,
+    "intra_g": 0.994,
+    "intra_s": 0.995,
+    "inter": 0.987
+  },
+  "untrained_deep": {
+    "slope": 0.0,
+    "r": 0.099,
+    "nn_rho": NaN,
+    "intra_g": 1.0,
+    "intra_s": 1.0,
+    "inter": 1.0
+  },
+  "deep_centroid_L1_s0_full": {
+    "slope": -0.929,
+    "r": -0.919,
+    "nn_rho": 0.986,
+    "intra_g": 0.56,
+    "intra_s": 0.779,
+    "inter": 0.637
+  },
+  "deep_centroid_L1_s0_proj_out": {
+    "slope": -0.731,
+    "r": -0.323,
+    "nn_rho": 0.986,
+    "intra_g": 0.265,
+    "intra_s": 0.488,
+    "inter": 0.312
+  }
+}

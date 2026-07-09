@@ -1,0 +1,94 @@
+{
+  "plate_roi_xyxy": [
+    430,
+    345,
+    660,
+    480
+  ],
+  "choices": [
+    {
+      "pass": "pass_00",
+      "session": "grinding_20260605_154259",
+      "frame": 86,
+      "n_frames": 95,
+      "glow_frac": 0.0
+    },
+    {
+      "pass": "pass_01",
+      "session": "grinding_20260605_154537",
+      "frame": 12,
+      "n_frames": 18,
+      "glow_frac": 0.003
+    },
+    {
+      "pass": "pass_02",
+      "session": "grinding_20260605_154637",
+      "frame": 48,
+      "n_frames": 51,
+      "glow_frac": 0.0
+    },
+    {
+      "pass": "pass_03",
+      "session": "grinding_20260605_154810",
+      "frame": 10,
+      "n_frames": 43,
+      "glow_frac": 0.0011
+    },
+    {
+      "pass": "pass_04",
+      "session": "grinding_20260605_154911",
+      "frame": 34,
+      "n_frames": 78,
+      "glow_frac": 0.0
+    },
+    {
+      "pass": "pass_05",
+      "session": "grinding_20260605_155106",
+      "frame": 0,
+      "n_frames": 6,
+      "glow_frac": 0.0001
+    },
+    {
+      "pass": "pass_06",
+      "session": "grinding_20260605_155454",
+      "frame": 76,
+      "n_frames": 80,
+      "glow_frac": 0.4629
+    },
+    {
+      "pass": "pass_07",
+      "session": "grinding_20260605_155649",
+      "frame": 13,
+      "n_frames": 28,
+      "glow_frac": 0.4882
+    },
+    {
+      "pass": "pass_08",
+      "session": "grinding_20260605_155816",
+      "frame": 10,
+      "n_frames": 19,
+      "glow_frac": 0.4576
+    },
+    {
+      "pass": "pass_09",
+      "session": "grinding_20260605_155855",
+      "frame": 20,
+      "n_frames": 59,
+      "glow_frac": 0.4843
+    },
+    {
+      "pass": "pass_10",
+      "session": "grinding_20260605_160002",
+      "frame": 1,
+      "n_frames": 13,
+      "glow_frac": 0.4896
+    },
+    {
+      "pass": "pass_11",
+      "session": "grinding_20260605_160103",
+      "frame": 18,
+      "n_frames": 23,
+      "glow_frac": 0.468
+    }
+  ]
+}
