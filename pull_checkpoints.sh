@@ -33,5 +33,6 @@ snapshot_download(
 PY
 
 echo "Done."
-echo "  weights     -> approaches/visual_grind_grading/outputs/roi_cnn/roi_cnn.pt"
+echo "  RNC grader  -> approaches/visual_grind_grading/outputs/rnc_grader/rnc_sandpaper_grader.pt"
+echo "  ROI CNN     -> approaches/visual_grind_grading/outputs/roi_cnn/roi_cnn.pt"
 echo "  embeddings  -> approaches/visual_grind_grading/cache/*.npz"
