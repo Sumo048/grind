@@ -25,3 +25,24 @@ Deployed detector `roi_cnn/roi_cnn.pt` (p7). `p8_multiscale_roi.py`.
   blue). Blue passes need a lower detector threshold for full coverage — the same
   threshold↔illumination tradeoff seen throughout. Recommend f = 0.6 with a
   per-regime or lowered threshold if full blue recall is needed.
+
+## Note — the table above is NOT reproducible from the hosted checkpoint
+
+The numbers above were produced with the **pre-fix** detector (labelled on the
+20px block). The `roi_cnn.pt` now hosted is the **post-fix** retrain, whose recall
+is much higher (0.91 vs ~0.56 @0.5, see p7). Re-running this sweep against it
+keeps the geometry identical (sub-blocks 18/16/12/10 px, 600/828/1488/2244 blocks)
+but selects ~2× as many blocks, so recall rises to ~0.88 and precision falls:
+
+| f | sub-block | n_selected | P | R | F1 |
+|---|-----------|-----------|---|---|----|
+| 0.9 | 18px | 131 | 0.725 | 0.880 | 0.795 |
+| 0.8 | 16px | 151 | 0.583 | 0.611 | 0.597 |
+| 0.6 | 12px | 255 | 0.776 | 0.917 | 0.841 |
+| 0.5 | 10px | 378 | 0.728 | 0.881 | 0.797 |
+
+Kept as `outputs/p8_multiscale_results_postfix_ckpt.json`; the original table's
+JSON is left untouched. The pre-fix checkpoint was overwritten and is gone. The
+f = 0.6 sweet-spot conclusion is unchanged (still the best F1). The regenerated
+figure `outputs/roi_multiscale/p8_multiscale_compare.png` is from the post-fix
+checkpoint.

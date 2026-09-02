@@ -57,8 +57,21 @@ def prf(y, yhat):
     return p, r, 2 * p * r / (p + r + 1e-9)
 
 
+# Decision geometry this sweep was run at (pre-fix native scale). Used when the
+# p7 sample cache is absent -- do NOT fall back to p7_cnn_results.json meta, which
+# records the post-fix 12px operating block (a different config, see p7 report).
+NATIVE_META = {"BLK": 20, "ctx_px": 24, "NET_IN": 32, "THRESH": 0.60}
+
+
+def load_meta():
+    npz = OUT / "p7_samples.npz"
+    if npz.exists():
+        return json.loads(str(np.load(npz, allow_pickle=True)["meta"]))
+    return NATIVE_META
+
+
 def main():
-    meta = json.loads(str(np.load(OUT / "p7_samples.npz", allow_pickle=True)["meta"]))
+    meta = load_meta()
     X, CTX, NET = meta["BLK"], meta["ctx_px"], meta["NET_IN"]
     cfg = json.loads((OUT / "seam_poly.json").read_text())
     roi = np.array(cfg["roi"], np.int32); plate = np.array(cfg["plate"], np.int32)

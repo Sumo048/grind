@@ -1,8 +1,9 @@
 # raw bags live inside the repo dir but are NOT tracked
-rosbags/
+# (no trailing slash: this is often a symlink to the bag store, not a real dir)
+rosbags
 Sandpaper_data/
 
-# --- visualizations: never tracked ---
+# --- visualizations: not tracked by default (regenerate from the scripts) ---
 *.png
 *.jpg
 *.jpeg
@@ -12,6 +13,14 @@ Sandpaper_data/
 *.webm
 *.svg
 *.html
+
+# Exception: the ROI-detector figures the p6/p7/p8 reports cite. Small (~2.6 MB
+# total) and the raw bags they are rendered from are not in this repo, so they
+# are tracked rather than left as dangling references.
+!approaches/visual_grind_grading/outputs/p9_roi_all_passes.png
+!approaches/visual_grind_grading/outputs/roi_cnn/*.png
+!approaches/visual_grind_grading/outputs/roi_clf/*.png
+!approaches/visual_grind_grading/outputs/roi_multiscale/*.png
 
 # --- data / caches: pulled from Hugging Face, not tracked ---
 *.npz

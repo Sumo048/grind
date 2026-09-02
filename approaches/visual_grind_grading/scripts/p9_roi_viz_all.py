@@ -36,8 +36,17 @@ p7 = _imp("p7", "p7_cnn_train.py")
 bs = _imp("p7bs", "p7_build_samples.py")
 
 
+def load_meta():
+    """Block / context geometry. Prefers the p7 sample cache; falls back to the
+    metrics JSON, which records the same fields (the cache is not hosted)."""
+    npz = OUT / "p7_samples.npz"
+    if npz.exists():
+        return json.loads(str(np.load(npz, allow_pickle=True)["meta"]))
+    return json.loads((OUT / "p7_cnn_results.json").read_text())["meta"]
+
+
 def main():
-    meta = json.loads(str(np.load(OUT / "p7_samples.npz", allow_pickle=True)["meta"]))
+    meta = load_meta()
     B, C, NET = meta["BLK"], meta["ctx_px"], meta["NET_IN"]
     cfg = json.loads((OUT / "seam_poly.json").read_text())
     roi = np.array(cfg["roi"], np.int32); plate = np.array(cfg["plate"], np.int32)

@@ -58,6 +58,15 @@ pass** + the pass-6 lighting/equipment change. A clean test needs re-collection
 (locked exposure/WB, constant light, single grinder, grinder-lifted surface frame
 per pass).
 
+## Side result that DID work — the ROI detector
+
+The grading hypothesis is RED, but the seam **localiser** built along the way
+works and is deployed: a 24 k-parameter CNN that masks which blocks of the plate
+are seam (F1 0.70, robust across the neutral→blue lighting change). Weights,
+operating config, lineage and figures: **[`ROI_DETECTOR.md`](ROI_DETECTOR.md)**
+(reports `p6`–`p8`). Detecting *where* to grind is a different, easier question
+than grading *how much* has been ground.
+
 ## Registration mode
 
 METRIC mode requires `approaches/thermal_extrinsics/outputs/color_extrinsics.yaml`,

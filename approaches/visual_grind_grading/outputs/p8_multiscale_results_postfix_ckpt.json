@@ -1,0 +1,39 @@
+{
+  "x": 20,
+  "ctx_px": 24,
+  "thr": 0.65,
+  "fracs": {
+    "0.9": {
+      "subblk_px": 18,
+      "n_blocks": 600,
+      "n_selected": 131,
+      "precision": 0.725,
+      "recall": 0.88,
+      "f1": 0.795
+    },
+    "0.8": {
+      "subblk_px": 16,
+      "n_blocks": 828,
+      "n_selected": 151,
+      "precision": 0.583,
+      "recall": 0.611,
+      "f1": 0.597
+    },
+    "0.6": {
+      "subblk_px": 12,
+      "n_blocks": 1488,
+      "n_selected": 255,
+      "precision": 0.776,
+      "recall": 0.917,
+      "f1": 0.841
+    },
+    "0.5": {
+      "subblk_px": 10,
+      "n_blocks": 2244,
+      "n_selected": 378,
+      "precision": 0.728,
+      "recall": 0.881,
+      "f1": 0.797
+    }
+  }
+}
