@@ -5,6 +5,10 @@ small blocks of the plate as seam-ROI vs plate-not-ROI. This is a *localisation*
 tool. It is a separate question from grading *how much* a seam has been ground —
 that hypothesis is RED (see `README.md`, `reports/p0`–`p4`).
 
+> **Just want to run it?** [`MASK_DETECT.md`](MASK_DETECT.md) is the setup-and-use
+> guide: install, fetch weights, produce a mask from an image. This page is the
+> reference — architecture, lineage, provenance, and how the figures were made.
+
 ## Deployed model
 
 | | |

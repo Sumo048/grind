@@ -62,10 +62,14 @@ per pass).
 
 The grading hypothesis is RED, but the seam **localiser** built along the way
 works and is deployed: a 24 k-parameter CNN that masks which blocks of the plate
-are seam (F1 0.70, robust across the neutral→blue lighting change). Weights,
-operating config, lineage and figures: **[`ROI_DETECTOR.md`](ROI_DETECTOR.md)**
-(reports `p6`–`p8`). Detecting *where* to grind is a different, easier question
-than grading *how much* has been ground.
+are seam (F1 0.70, robust across the neutral→blue lighting change).
+
+- **[`MASK_DETECT.md`](MASK_DETECT.md)** — how to set it up and run it on an image.
+- **[`ROI_DETECTOR.md`](ROI_DETECTOR.md)** — what it is: weights, lineage, figures,
+  provenance (reports `p6`–`p8`).
+
+Detecting *where* to grind is a different, easier question than grading *how much*
+has been ground.
 
 ## Registration mode
 
